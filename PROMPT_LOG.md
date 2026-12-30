@@ -24,3 +24,6 @@
 
 ## 8. Dashboard Enhancements
 - **Prompt:** Create a dashboard displaying learning progress,completed topics,bookmarks,quiz scores and recent activities. commit it
+
+## 9. Learning Centre
+- **Prompt:** Create a learning centre with simple explanations of digital evidence preservation concepts and topic-wise educational cards. commit it

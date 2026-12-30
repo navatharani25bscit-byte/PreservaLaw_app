@@ -3,6 +3,9 @@ import Badge from '../components/Badge'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import TopicCard from '../components/TopicCard'
+import ConceptCard from '../components/ConceptCard'
+import SectionHeading from '../components/SectionHeading'
+import { CONCEPTS } from '../data/concepts'
 
 export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, completedTopics = [], onToggleComplete, bookmarks = [], onToggleBookmark }) {
   const [query, setQuery] = useState('')
@@ -23,9 +26,30 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
   return (
     <div className="page container section" id="topics">
       <div className="section__heading">
-        <span className="section__eyebrow">Structured lessons</span>
+        <span className="section__eyebrow">Learning centre</span>
         <h1>Learn Digital Preservation</h1>
-        <p>Select a topic for a concise explanation, practical example, and topic-specific references.</p>
+        <p>Simple explanations of digital evidence preservation concepts, with topic-wise cards you can study at your own pace.</p>
+      </div>
+
+      <section className="learn-concepts">
+        <SectionHeading
+          eyebrow="Start with the basics"
+          title="Core concepts, explained simply"
+          subtitle="Plain-language foundations before you dive into the detailed topics below."
+        />
+        <div className="concept-grid">
+          {CONCEPTS.map((concept) => (
+            <ConceptCard key={concept.id} concept={concept} />
+          ))}
+        </div>
+      </section>
+
+      <div className="learn-divider">
+        <SectionHeading
+          eyebrow="Topic-wise learning"
+          title="Explore preservation topics"
+          subtitle="Choose a card to read a concise explanation, a practical example, and trusted references."
+        />
       </div>
 
       <div className="search-bar">
