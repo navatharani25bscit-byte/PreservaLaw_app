@@ -1,4 +1,5 @@
 import Badge from '../components/Badge'
+import BookmarkButton from '../components/BookmarkButton'
 import Card from '../components/Card'
 import SectionHeading from '../components/SectionHeading'
 import {
@@ -12,7 +13,7 @@ import {
   VERIFIED_SOURCES,
 } from '../data/legalAwareness'
 
-export default function LegalAwarenessPage() {
+export default function LegalAwarenessPage({ bookmarks = [], onToggleBookmark }) {
   return (
     <div className="page container section">
       <div className="section__heading">
@@ -41,7 +42,19 @@ export default function LegalAwarenessPage() {
       </div>
       <div className="grid grid--3">
         {LEGAL_FRAMEWORK.map((item) => (
-          <Card key={item.act} title={item.act} subtitle={`${item.role} · replaces ${item.replaces}`}>
+          <Card
+            key={item.act}
+            title={item.act}
+            subtitle={`${item.role} · replaces ${item.replaces}`}
+            action={
+              <BookmarkButton
+                bookmarkId={`legal-framework-${item.act}`}
+                title={item.act}
+                bookmarks={bookmarks}
+                onToggleBookmark={onToggleBookmark}
+              />
+            }
+          >
             <p>{item.detail}</p>
           </Card>
         ))}
@@ -62,6 +75,7 @@ export default function LegalAwarenessPage() {
                 <th>Provision</th>
                 <th>Rule</th>
                 <th>What it means</th>
+                <th>Save</th>
               </tr>
             </thead>
             <tbody>
@@ -70,6 +84,14 @@ export default function LegalAwarenessPage() {
                   <td><strong className="meta-mono">{item.section}</strong></td>
                   <td><strong>{item.title}</strong></td>
                   <td>{item.detail}</td>
+                  <td>
+                    <BookmarkButton
+                      bookmarkId={`legal-bsa-${item.section}`}
+                      title={`${item.section} — ${item.title}`}
+                      bookmarks={bookmarks}
+                      onToggleBookmark={onToggleBookmark}
+                    />
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -86,7 +108,18 @@ export default function LegalAwarenessPage() {
       </div>
       <div className="grid grid--2">
         {RELATED_LAWS.map((item) => (
-          <Card key={item.source} title={item.source}>
+          <Card
+            key={item.source}
+            title={item.source}
+            action={
+              <BookmarkButton
+                bookmarkId={`legal-related-${item.source}`}
+                title={item.source}
+                bookmarks={bookmarks}
+                onToggleBookmark={onToggleBookmark}
+              />
+            }
+          >
             <p>{item.detail}</p>
           </Card>
         ))}
@@ -101,7 +134,19 @@ export default function LegalAwarenessPage() {
       </div>
       <div className="legal-case-grid">
         {LANDMARK_JUDGMENTS.map((item) => (
-          <Card key={item.case} title={item.case} subtitle={item.citation}>
+          <Card
+            key={item.case}
+            title={item.case}
+            subtitle={item.citation}
+            action={
+              <BookmarkButton
+                bookmarkId={`legal-case-${item.citation}`}
+                title={item.case}
+                bookmarks={bookmarks}
+                onToggleBookmark={onToggleBookmark}
+              />
+            }
+          >
             <p>{item.principle}</p>
           </Card>
         ))}
@@ -114,7 +159,17 @@ export default function LegalAwarenessPage() {
           subtitle="Why older Section 65B references still appear in textbooks and case files."
         />
       </div>
-      <Card title={LEGACY_REFERENCE.title}>
+      <Card
+        title={LEGACY_REFERENCE.title}
+        action={
+          <BookmarkButton
+            bookmarkId="legal-legacy"
+            title={LEGACY_REFERENCE.title}
+            bookmarks={bookmarks}
+            onToggleBookmark={onToggleBookmark}
+          />
+        }
+      >
         <p>{LEGACY_REFERENCE.text}</p>
       </Card>
 

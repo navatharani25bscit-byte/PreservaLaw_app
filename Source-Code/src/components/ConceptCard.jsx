@@ -1,3 +1,5 @@
+import BookmarkButton from './BookmarkButton'
+
 const ICONS = {
   file: (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -35,10 +37,18 @@ const ICONS = {
   ),
 }
 
-export default function ConceptCard({ concept }) {
+export default function ConceptCard({ concept, bookmarks = [], onToggleBookmark }) {
   return (
     <article className="concept-card">
-      <div className="concept-card__icon">{ICONS[concept.icon] || ICONS.file}</div>
+      <div className="concept-card__top">
+        <div className="concept-card__icon">{ICONS[concept.icon] || ICONS.file}</div>
+        <BookmarkButton
+          bookmarkId={`definition-${concept.id}`}
+          title={concept.title}
+          bookmarks={bookmarks}
+          onToggleBookmark={onToggleBookmark}
+        />
+      </div>
       <h3 className="concept-card__title">{concept.title}</h3>
       <p className="concept-card__plain">{concept.plain}</p>
       <p className="concept-card__detail">{concept.detail}</p>

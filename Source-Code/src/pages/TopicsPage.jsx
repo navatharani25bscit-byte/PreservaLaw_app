@@ -5,6 +5,7 @@ import Card from '../components/Card'
 import TopicCard from '../components/TopicCard'
 import ConceptCard from '../components/ConceptCard'
 import EvidenceTypeCard from '../components/EvidenceTypeCard'
+import BookmarkButton from '../components/BookmarkButton'
 import SectionHeading from '../components/SectionHeading'
 import { CONCEPTS } from '../data/concepts'
 import { EVIDENCE_TYPES } from '../data/evidenceTypes'
@@ -42,7 +43,12 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
         />
         <div className="concept-grid">
           {CONCEPTS.map((concept) => (
-            <ConceptCard key={concept.id} concept={concept} />
+            <ConceptCard
+              key={concept.id}
+              concept={concept}
+              bookmarks={bookmarks}
+              onToggleBookmark={onToggleBookmark}
+            />
           ))}
         </div>
       </section>
@@ -56,7 +62,12 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
         <div id="evidence-types-heading" className="sr-only">Common digital evidence types</div>
         <div className="evidence-type-grid">
           {EVIDENCE_TYPES.map((item) => (
-            <EvidenceTypeCard key={item.id} item={item} />
+            <EvidenceTypeCard
+              key={item.id}
+              item={item}
+              bookmarks={bookmarks}
+              onToggleBookmark={onToggleBookmark}
+            />
           ))}
         </div>
       </section>
@@ -71,7 +82,15 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
         <div className="case-example-grid">
           {CASE_EXAMPLES.map((item) => (
             <article key={item.id} className="case-example-card">
-              <h3 className="case-example-card__title">{item.title}</h3>
+              <div className="case-example-card__top">
+                <h3 className="case-example-card__title">{item.title}</h3>
+                <BookmarkButton
+                  bookmarkId={`example-${item.id}`}
+                  title={item.title}
+                  bookmarks={bookmarks}
+                  onToggleBookmark={onToggleBookmark}
+                />
+              </div>
               <p className="case-example-card__label">Situation</p>
               <p className="case-example-card__text">{item.situation}</p>
               <p className="case-example-card__label">Concepts applied</p>
@@ -126,7 +145,7 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
                 <TopicCard
                   topic={topic}
                   onSelect={onSelectTopic}
-                  isBookmarked={bookmarks.includes(topic.id)}
+                  isBookmarked={bookmarks.includes(`topic-${topic.id}`)}
                   onToggleBookmark={onToggleBookmark}
                 />
               </div>
@@ -142,8 +161,8 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
               footer={
                 <div className="detail-footer">
                   {onToggleBookmark && (
-                    <Button variant="secondary" onClick={() => onToggleBookmark(selected.id)}>
-                      {bookmarks.includes(selected.id) ? 'Remove bookmark' : 'Bookmark topic'}
+                    <Button variant="secondary" onClick={() => onToggleBookmark(`topic-${selected.id}`)}>
+                      {bookmarks.includes(`topic-${selected.id}`) ? 'Remove bookmark' : 'Bookmark topic'}
                     </Button>
                   )}
                   {onToggleComplete && (

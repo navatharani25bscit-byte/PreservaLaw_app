@@ -1,3 +1,5 @@
+import BookmarkButton from './BookmarkButton'
+
 const ICONS = {
   mail: (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -41,15 +43,21 @@ const ICONS = {
   ),
 }
 
-export default function EvidenceTypeCard({ item }) {
+export default function EvidenceTypeCard({ item, bookmarks = [], onToggleBookmark }) {
   return (
     <article className="evidence-type-card">
       <div className="evidence-type-card__header">
         <div className="evidence-type-card__icon">{ICONS[item.icon] || ICONS.doc}</div>
-        <div>
+        <div className="evidence-type-card__heading">
           <h3 className="evidence-type-card__title">{item.title}</h3>
           <p className="evidence-type-card__summary">{item.summary}</p>
         </div>
+        <BookmarkButton
+          bookmarkId={`evidence-${item.id}`}
+          title={item.title}
+          bookmarks={bookmarks}
+          onToggleBookmark={onToggleBookmark}
+        />
       </div>
       <ul className="evidence-type-card__points">
         {item.points.map((point) => (

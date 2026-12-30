@@ -60,3 +60,6 @@
 
 ## 20. Alphabetical Glossary
 - **Prompt:** Create an alphabetical glossary od digital evidence and legal terminology with simple definitions and search functionality. commit it
+
+## 21. Bookmark Important Lessons and Legal References
+- **Prompt:** Allow users to bookmark important lessons and legal references and access their saved content later. commit it

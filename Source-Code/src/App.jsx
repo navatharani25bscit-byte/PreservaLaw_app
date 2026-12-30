@@ -10,7 +10,9 @@ import ChainOfCustodyPage from './pages/ChainOfCustodyPage'
 import MetadataPage from './pages/MetadataPage'
 import LegalAwarenessPage from './pages/LegalAwarenessPage'
 import GlossaryPage from './pages/GlossaryPage'
+import SavedPage from './pages/SavedPage'
 import { TOPICS } from './data/topics'
+import { SEARCH_INDEX } from './data/searchIndex'
 import { loadFromStorage, saveToStorage } from './utils/storage'
 
 const STORAGE_KEYS = {
@@ -26,6 +28,12 @@ function normalizePage(page) {
   if (page === 'topics') return 'learn'
   if (page === 'reference') return 'resources'
   return page
+}
+
+function migrateBookmarks(saved) {
+  if (!Array.isArray(saved)) return []
+  const known = new Set(SEARCH_INDEX.map((entry) => entry.id))
+  return [...new Set(saved.map((id) => (known.has(id) ? id : `topic-${id}`)).filter((id) => known.has(id)))]
 }
 
 function makeActivity(type, label) {
@@ -47,7 +55,9 @@ export default function App() {
     loadFromStorage(STORAGE_KEYS.completedChecks, []),
   )
   const [quizBest, setQuizBest] = useState(() => loadFromStorage(STORAGE_KEYS.quizBest, null))
-  const [bookmarks, setBookmarks] = useState(() => loadFromStorage(STORAGE_KEYS.bookmarks, []))
+  const [bookmarks, setBookmarks] = useState(() =>
+    migrateBookmarks(loadFromStorage(STORAGE_KEYS.bookmarks, [])),
+  )
   const [quizHistory, setQuizHistory] = useState(() => loadFromStorage(STORAGE_KEYS.quizHistory, []))
   const [recentActivities, setRecentActivities] = useState(() =>
     loadFromStorage(STORAGE_KEYS.recentActivities, []),
@@ -130,13 +140,13 @@ export default function App() {
   }
 
   const handleToggleBookmark = (id) => {
-    const topic = TOPICS.find((t) => t.id === id)
-    const title = topic ? topic.title : 'Topic'
-    setBookmarks((prev) => {
-      const isBookmarked = prev.includes(id)
-      logActivity('bookmark', isBookmarked ? `Removed bookmark: ${title}` : `Bookmarked: ${title}`)
-      return isBookmarked ? prev.filter((item) => item !== id) : [...prev, id]
-    })
+    const entry = SEARCH_INDEX.find((item) => item.id === id)
+    const title = entry ? entry.title : 'Item'
+    const isBookmarked = bookmarks.includes(id)
+    setBookmarks((prev) =>
+      isBookmarked ? prev.filter((item) => item !== id) : [...prev, id],
+    )
+    logActivity('bookmark', isBookmarked ? `Removed bookmark: ${title}` : `Bookmarked: ${title}`)
   }
 
   const handleToggleCheck = (id) => {
@@ -176,6 +186,7 @@ export default function App() {
           recentActivities={recentActivities}
           onSelectTopic={handleSelectTopic}
           onNavigate={handleNavigate}
+          onOpen={handleSearchSelect}
           onToggleBookmark={handleToggleBookmark}
         />
       )}
@@ -194,6 +205,8 @@ export default function App() {
         <PreservationGuidePage
           completedChecks={completedChecks}
           onToggleCheck={handleToggleCheck}
+          bookmarks={bookmarks}
+          onToggleBookmark={handleToggleBookmark}
           onResetChecks={() => {
             setCompletedChecks([])
             logActivity('guide', 'Reset the preservation checklist')
@@ -202,8 +215,20 @@ export default function App() {
       )}
       {activePage === 'chain-of-custody' && <ChainOfCustodyPage />}
       {activePage === 'metadata' && <MetadataPage />}
-      {activePage === 'legal-awareness' && <LegalAwarenessPage />}
-      {activePage === 'glossary' && <GlossaryPage />}
+      {activePage === 'legal-awareness' && (
+        <LegalAwarenessPage bookmarks={bookmarks} onToggleBookmark={handleToggleBookmark} />
+      )}
+      {activePage === 'glossary' && (
+        <GlossaryPage bookmarks={bookmarks} onToggleBookmark={handleToggleBookmark} />
+      )}
+      {activePage === 'saved' && (
+        <SavedPage
+          bookmarks={bookmarks}
+          onOpen={handleSearchSelect}
+          onToggleBookmark={handleToggleBookmark}
+          onNavigate={handleNavigate}
+        />
+      )}
       {activePage === 'resources' && <ResourcesPage topics={TOPICS} />}
       {activePage === 'quiz' && <QuizPage onQuizComplete={handleQuizComplete} />}
     </Layout>

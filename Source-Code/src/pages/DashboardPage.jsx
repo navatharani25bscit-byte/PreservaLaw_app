@@ -3,6 +3,7 @@ import Button from '../components/Button'
 import Card from '../components/Card'
 import TopicCard from '../components/TopicCard'
 import { PRESERVATION_STAGES } from '../data/guide'
+import { SEARCH_INDEX } from '../data/searchIndex'
 
 function formatRelativeTime(iso) {
   const date = new Date(iso)
@@ -36,12 +37,15 @@ export default function DashboardPage({
   recentActivities = [],
   onSelectTopic,
   onNavigate,
+  onOpen,
   onToggleBookmark,
 }) {
   const totalChecks = PRESERVATION_STAGES.reduce((sum, s) => sum + s.items.length, 0)
   const learnPct = topics.length ? Math.round((completedTopics.length / topics.length) * 100) : 0
   const guidePct = totalChecks ? Math.round((completedChecks.length / totalChecks) * 100) : 0
-  const bookmarkedTopics = topics.filter((t) => bookmarks.includes(t.id))
+  const byId = new Map(SEARCH_INDEX.map((entry) => [entry.id, entry]))
+  const savedItems = bookmarks.map((id) => byId.get(id)).filter(Boolean)
+  const bookmarkedTopics = topics.filter((t) => bookmarks.includes(`topic-${t.id}`))
 
   return (
     <div className="page container section">
@@ -61,9 +65,9 @@ export default function DashboardPage({
           <p className="stat-value">{completedTopics.length} <span className="stat-muted">/ {topics.length}</span></p>
           <p className="ref-muted">{topics.length - completedTopics.length} remaining</p>
         </Card>
-        <Card title="Bookmarks" subtitle="Saved topics">
-          <p className="stat-value">{bookmarks.length}</p>
-          <p className="ref-muted">Quick access to topics you saved</p>
+        <Card title="Bookmarks" subtitle="Saved lessons & references">
+          <p className="stat-value">{savedItems.length}</p>
+          <p className="ref-muted">Quick access to content you saved</p>
         </Card>
         <Card title="Best quiz score" subtitle="Quiz">
           <p className="stat-value">{quizBest !== null ? `${quizBest}%` : '—'}</p>
@@ -119,25 +123,61 @@ export default function DashboardPage({
       </div>
 
       <div className="section__heading">
-        <h2>Bookmarked topics</h2>
-        <p>Save topics from the Learn page for quick review.</p>
+        <h2>Saved content</h2>
+        <p>Bookmarked lessons, definitions, and legal references. Open any item to return to it.</p>
       </div>
-      {bookmarkedTopics.length === 0 ? (
+      {savedItems.length === 0 ? (
         <Card>
-          <p className="ref-muted">No bookmarks yet. Open Learn and tap the bookmark icon on a topic.</p>
-          <Button variant="secondary" onClick={() => onNavigate('learn')}>Go to Learn</Button>
+          <p className="ref-muted">No bookmarks yet. Tap the bookmark icon on any lesson, definition, or legal reference.</p>
+          <div className="detail-footer">
+            <Button variant="secondary" onClick={() => onNavigate('learn')}>Go to Learn</Button>
+            <Button variant="secondary" onClick={() => onNavigate('saved')}>Open Saved Library</Button>
+          </div>
         </Card>
       ) : (
-        <div className="grid grid--3">
-          {bookmarkedTopics.map((topic) => (
-            <TopicCard
-              key={topic.id}
-              topic={topic}
-              onSelect={onSelectTopic}
-              isBookmarked={bookmarks.includes(topic.id)}
-              onToggleBookmark={onToggleBookmark}
-            />
-          ))}
+        <>
+          <div className="saved-group__items">
+            {savedItems.slice(0, 6).map((entry) => (
+              <article key={entry.id} className="saved-item">
+                <div className="saved-item__body">
+                  <div className="saved-item__meta">
+                    <Badge variant="accent">{entry.type}</Badge>
+                    <span>{entry.category}</span>
+                  </div>
+                  <h3>{entry.title}</h3>
+                  <p>{entry.text}</p>
+                </div>
+                <div className="saved-item__actions">
+                  <Button onClick={() => onOpen(entry)}>Open</Button>
+                  <Button variant="secondary" onClick={() => onToggleBookmark(entry.id)}>Remove</Button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="ref-muted guide-summary">
+            Showing {Math.min(6, savedItems.length)} of {savedItems.length} saved items.
+            {' '}<button type="button" className="text-link" onClick={() => onNavigate('saved')}>View all saved content →</button>
+          </p>
+        </>
+      )}
+
+      {bookmarkedTopics.length > 0 && (
+        <div className="learn-divider">
+          <div className="section__heading">
+            <h2>Bookmarked topics</h2>
+            <p>Your saved topic cards for quick review.</p>
+          </div>
+          <div className="grid grid--3">
+            {bookmarkedTopics.map((topic) => (
+              <TopicCard
+                key={topic.id}
+                topic={topic}
+                onSelect={onSelectTopic}
+                isBookmarked={bookmarks.includes(`topic-${topic.id}`)}
+                onToggleBookmark={onToggleBookmark}
+              />
+            ))}
+          </div>
         </div>
       )}
 

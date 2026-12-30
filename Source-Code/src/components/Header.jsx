@@ -5,6 +5,7 @@ import SearchBar from './SearchBar'
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'dashboard', label: 'Dashboard' },
+  { id: 'saved', label: 'Saved' },
   { id: 'learn', label: 'Learn' },
   { id: 'preservation', label: 'Preservation Guide' },
   { id: 'chain-of-custody', label: 'Chain of Custody' },

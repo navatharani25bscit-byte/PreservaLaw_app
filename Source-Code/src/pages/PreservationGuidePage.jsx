@@ -1,3 +1,4 @@
+import BookmarkButton from '../components/BookmarkButton'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import SectionHeading from '../components/SectionHeading'
@@ -33,7 +34,7 @@ const ICONS = {
   ),
 }
 
-export default function PreservationGuidePage({ completedChecks, onToggleCheck, onResetChecks }) {
+export default function PreservationGuidePage({ completedChecks, onToggleCheck, bookmarks = [], onToggleBookmark, onResetChecks }) {
   const total = PRESERVATION_STAGES.reduce((sum, s) => sum + s.items.length, 0)
   const pct = total ? Math.round((completedChecks.length / total) * 100) : 0
 
@@ -55,7 +56,15 @@ export default function PreservationGuidePage({ completedChecks, onToggleCheck, 
       <div className="principle-grid">
         {PRESERVATION_PRINCIPLES.map((item) => (
           <article key={item.id} className="principle-card">
-            <div className="principle-card__icon">{ICONS[item.icon] || ICONS.doc}</div>
+            <div className="principle-card__top">
+              <div className="principle-card__icon">{ICONS[item.icon] || ICONS.doc}</div>
+              <BookmarkButton
+                bookmarkId={`principle-${item.id}`}
+                title={item.title}
+                bookmarks={bookmarks}
+                onToggleBookmark={onToggleBookmark}
+              />
+            </div>
             <h3 className="principle-card__title">{item.title}</h3>
             <p className="principle-card__summary">{item.summary}</p>
             <ul className="principle-card__points">
@@ -77,13 +86,35 @@ export default function PreservationGuidePage({ completedChecks, onToggleCheck, 
 
       <div className="integrity-grid">
         {HASH_POINTS.map((point) => (
-          <Card key={point.title} title={point.title}>
+          <Card
+            key={point.title}
+            title={point.title}
+            action={
+              <BookmarkButton
+                bookmarkId={`integrity-${point.title}`}
+                title={point.title}
+                bookmarks={bookmarks}
+                onToggleBookmark={onToggleBookmark}
+              />
+            }
+          >
             <p>{point.text}</p>
           </Card>
         ))}
       </div>
 
-      <Card title="Hash comparison example" subtitle="How a tiny change is detected">
+      <Card
+        title="Hash comparison example"
+        subtitle="How a tiny change is detected"
+        action={
+          <BookmarkButton
+            bookmarkId="integrity-example"
+            title="Hash comparison example"
+            bookmarks={bookmarks}
+            onToggleBookmark={onToggleBookmark}
+          />
+        }
+      >
         <div className="hash-example">
           <div className="hash-example__row">
             <span className="hash-example__label">{HASH_EXAMPLE.original.label}</span>
