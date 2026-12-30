@@ -328,6 +328,16 @@ GLOSSARY_TERMS.forEach((item) =>
 )
 
 add({
+  id: 'about',
+  title: 'About PreservaLaw',
+  type: 'Guide',
+  category: 'About this project',
+  text: 'Problem statement, solution, objectives, features, and intended users of PreservaLaw.',
+  page: 'about',
+  sectionId: 'about-top',
+})
+
+add({
   id: 'profile',
   title: 'User profile',
   type: 'Guide',

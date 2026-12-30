@@ -72,3 +72,6 @@
 
 ## 24. User Profile Page
 - **Prompt:** Create a user profile page displaying user details,learning history,bookmarks and quiz performance. commit it
+
+## 25. Professional About Page
+- **Prompt:** Create a professional About page describing the PreservaLaw problem statement,solution,objectives,features and intended users. commit it

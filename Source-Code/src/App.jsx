@@ -14,6 +14,7 @@ import SavedPage from './pages/SavedPage'
 import ProgressPage from './pages/ProgressPage'
 import QuickReferencePage from './pages/QuickReferencePage'
 import ProfilePage from './pages/ProfilePage'
+import AboutPage from './pages/AboutPage'
 import { TOPICS } from './data/topics'
 import { SEARCH_INDEX, LESSON_BY_ID } from './data/searchIndex'
 import { loadFromStorage, saveToStorage } from './utils/storage'
@@ -309,6 +310,7 @@ export default function App() {
       {activePage === 'metadata' && <MetadataPage />}
       {activePage === 'legal-awareness' && <LegalAwarenessPage {...sharedLessonProps} />}
       {activePage === 'glossary' && <GlossaryPage {...sharedLessonProps} />}
+      {activePage === 'about' && <AboutPage onNavigate={handleNavigate} />}
       {activePage === 'quick-reference' && <QuickReferencePage onOpen={handleSearchSelect} />}
       {activePage === 'profile' && (
         <ProfilePage
