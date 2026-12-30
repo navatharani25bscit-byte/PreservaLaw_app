@@ -83,7 +83,7 @@ export default function HomePage({ topics, onSelectTopic, onNavigate }) {
         </div>
       </section>
 
-      <section className="section container">
+      <section className="section container" id="features">
         <SectionHeading
           eyebrow="Designed for clarity"
           title="Everything you need to preserve with confidence"
@@ -106,7 +106,7 @@ export default function HomePage({ topics, onSelectTopic, onNavigate }) {
         </div>
       </section>
 
-      <section className="workflow-band">
+      <section className="workflow-band" id="workflow">
         <div className="container">
           <SectionHeading
             eyebrow="The preservation lifecycle"
@@ -126,7 +126,7 @@ export default function HomePage({ topics, onSelectTopic, onNavigate }) {
         </div>
       </section>
 
-      <section className="section container">
+      <section className="section container" id="topics">
         <SectionHeading
           eyebrow="Start with the essentials"
           title="Core topics, concisely explained"
@@ -139,7 +139,7 @@ export default function HomePage({ topics, onSelectTopic, onNavigate }) {
         </div>
       </section>
 
-      <section className="section container">
+      <section className="section container" id="get-started">
         <div className="cta-panel">
           <div className="cta-panel__text">
             <span className="eyebrow">Built for precision</span>

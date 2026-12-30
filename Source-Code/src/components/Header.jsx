@@ -1,28 +1,130 @@
+import { useEffect, useRef, useState } from 'react'
+import Button from './Button'
+
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
-  { id: 'topics', label: 'Topics' },
-  { id: 'reference', label: 'Quick Reference' },
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'learn', label: 'Learn' },
+  { id: 'preservation', label: 'Preservation Guide' },
+  { id: 'resources', label: 'Resources' },
+  { id: 'quiz', label: 'Quiz' },
 ]
 
-export default function Header({ activePage, onNavigate }) {
+const SECTION_LINKS = [
+  { id: 'features', label: 'Feature Pillars' },
+  { id: 'workflow', label: 'Preservation Lifecycle' },
+  { id: 'topics', label: 'Core Topics' },
+  { id: 'get-started', label: 'Get Started' },
+]
+
+export default function Header({ activePage, onNavigate, onNavigateSection }) {
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [sectionsOpen, setSectionsOpen] = useState(false)
+  const dropdownRef = useRef(null)
+
+  const handleNavigate = (page) => {
+    setMobileOpen(false)
+    setSectionsOpen(false)
+    onNavigate(page)
+  }
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false)
+        setSectionsOpen(false)
+      }
+    }
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setSectionsOpen(false)
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
+
+  const handleSectionClick = (sectionId) => {
+    setSectionsOpen(false)
+    setMobileOpen(false)
+    onNavigateSection(sectionId)
+  }
+
+  const isNavActive = (id) => activePage === id || (id === 'learn' && activePage === 'topics') || (id === 'resources' && activePage === 'reference')
+
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <button type="button" className="brand" onClick={() => onNavigate('home')}>
-          <span className="brand__mark">PL</span>
-          <span className="brand__text">PreservaLaw</span>
-        </button>
-        <nav className="nav" aria-label="Primary navigation">
+        <div className="site-header__top">
+          <button type="button" className="brand" onClick={() => handleNavigate('home')} aria-label="PreservaLaw Home">
+            <span className="brand__mark">PL</span>
+            <span className="brand__text">PreservaLaw</span>
+          </button>
+
+          <div className="site-header__actions">
+            <Button className="nav-cta" onClick={() => handleNavigate('learn')}>Get Started</Button>
+            <button
+              type="button"
+              className={`hamburger ${mobileOpen ? 'is-open' : ''}`}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
+              aria-controls="primary-navigation"
+              onClick={() => setMobileOpen((prev) => !prev)}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+          </div>
+        </div>
+
+        <nav
+          id="primary-navigation"
+          className={`nav ${mobileOpen ? 'nav--open' : ''}`}
+          aria-label="Primary navigation"
+        >
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
               type="button"
-              className={`nav__link ${activePage === item.id ? 'nav__link--active' : ''}`}
-              onClick={() => onNavigate(item.id)}
+              className={`nav__link ${isNavActive(item.id) ? 'nav__link--active' : ''}`}
+              aria-current={isNavActive(item.id) ? 'page' : undefined}
+              onClick={() => handleNavigate(item.id)}
             >
               {item.label}
             </button>
           ))}
+
+          <div className="nav-dropdown" ref={dropdownRef}>
+            <button
+              type="button"
+              className={`nav__link nav-dropdown__trigger ${sectionsOpen ? 'nav__link--active' : ''}`}
+              aria-expanded={sectionsOpen}
+              aria-haspopup="true"
+              onClick={() => setSectionsOpen((prev) => !prev)}
+            >
+              Sections <span className="nav-dropdown__caret" aria-hidden="true">▾</span>
+            </button>
+            {sectionsOpen && (
+              <div className="nav-dropdown__menu" role="menu">
+                {SECTION_LINKS.map((section) => (
+                  <button
+                    key={section.id}
+                    type="button"
+                    role="menuitem"
+                    className="nav-dropdown__item"
+                    onClick={() => handleSectionClick(section.id)}
+                  >
+                    {section.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
       </div>
     </header>

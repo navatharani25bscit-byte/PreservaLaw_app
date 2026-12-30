@@ -18,3 +18,6 @@
 
 ## 6. Professional Homepage & Digital Evidence Illustrations
 - **Prompt:** Design a unique professional homepage with the tagline "Every Digital Detail Matters" , attractive hero section ,digital evidence illustrations and Get Started button. commit it
+
+## 7. Responsive Navigation Bar & Sections
+- **Prompt:** Create a responsive navigation bar with Home,dashboard,learn,preservation guide,resources,quiz and sections. commit it
