@@ -66,3 +66,6 @@
 
 ## 22. Learning Progress Tracking
 - **Prompt:** Add learning progress tracking with completed lessons,quiz history and recently viewed topics using localStorage. commit it
+
+## 23. Quick Reference Library
+- **Prompt:** Create a quick reference library with important definitions,preservation principles and concise topic summaries. commit it

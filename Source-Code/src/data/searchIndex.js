@@ -327,6 +327,16 @@ GLOSSARY_TERMS.forEach((item) =>
   }),
 )
 
+add({
+  id: 'quick-reference',
+  title: 'Quick reference library',
+  type: 'Guide',
+  category: 'Learning tools',
+  text: 'Important definitions, preservation principles, and concise topic summaries in one searchable, printable sheet.',
+  page: 'quick-reference',
+  sectionId: 'quick-reference-top',
+})
+
 export const SEARCH_INDEX = entries
 export const COMPLETABLE_LESSONS = entries.filter((entry) => entry.completable)
 export const LESSON_BY_ID = new Map(entries.map((entry) => [entry.id, entry]))

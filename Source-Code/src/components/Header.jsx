@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'saved', label: 'Saved' },
   { id: 'progress', label: 'Progress' },
+  { id: 'quick-reference', label: 'Quick Ref' },
   { id: 'learn', label: 'Learn' },
   { id: 'preservation', label: 'Preservation Guide' },
   { id: 'chain-of-custody', label: 'Chain of Custody' },
