@@ -27,3 +27,6 @@
 
 ## 9. Learning Centre
 - **Prompt:** Create a learning centre with simple explanations of digital evidence preservation concepts and topic-wise educational cards. commit it
+
+## 10. Evidence Type Education Sections
+- **Prompt:** Add education sections explaining emails,messages,photographs,videos,documentations and social media evidence. commit it

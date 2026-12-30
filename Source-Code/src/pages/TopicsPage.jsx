@@ -4,8 +4,10 @@ import Button from '../components/Button'
 import Card from '../components/Card'
 import TopicCard from '../components/TopicCard'
 import ConceptCard from '../components/ConceptCard'
+import EvidenceTypeCard from '../components/EvidenceTypeCard'
 import SectionHeading from '../components/SectionHeading'
 import { CONCEPTS } from '../data/concepts'
+import { EVIDENCE_TYPES } from '../data/evidenceTypes'
 
 export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, completedTopics = [], onToggleComplete, bookmarks = [], onToggleBookmark }) {
   const [query, setQuery] = useState('')
@@ -40,6 +42,20 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
         <div className="concept-grid">
           {CONCEPTS.map((concept) => (
             <ConceptCard key={concept.id} concept={concept} />
+          ))}
+        </div>
+      </section>
+
+      <section className="learn-divider" aria-labelledby="evidence-types-heading">
+        <SectionHeading
+          eyebrow="Evidence types"
+          title="How to preserve common digital evidence"
+          subtitle="Simple, practical guidance for the formats you encounter most often."
+        />
+        <div id="evidence-types-heading" className="sr-only">Common digital evidence types</div>
+        <div className="evidence-type-grid">
+          {EVIDENCE_TYPES.map((item) => (
+            <EvidenceTypeCard key={item.id} item={item} />
           ))}
         </div>
       </section>
