@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e7be4ed] - 2026-12-30 14:56:57 IST
+
+- **Progression**: `7d24065` --> `ee326fe` --> `e7be4ed`
+- **Old Commit Hash**: `7d24065` (changelog commit: `ee326fe`)
+- **New Commit Hash**: `e7be4ed`
+- **Timestamp (IST)**: `2026-12-30 14:56:57 IST`
+- **Commit Message**: `feat(metadata): add metadata learning page for file properties and timestamps`
+
+### Progression Summary
+Added a Metadata learning page explaining metadata meaning and why it matters in digital evidence work.
+Documented common file properties including file type, creation date, modification date, author, origin, and hashes.
+Included example property tables for photo and document evidence plus a safe-handling practice note.
+Linked the page in navigation, logged prompt #13, and verified with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__14-01-08.log) shows the user requesting a metadata learning page covering file properties, creation/modification dates, file types, and metadata importance.
+The log records "commit_it" and a "yes" confirmation in VS Code for the suggested commit.
+These recorded inputs match the metadata page and navigation changes committed here.
+No unrelated files or secrets were recorded in this session.
+
+---
+
 ## [7d24065] - 2026-12-30 14:50:56 IST
 
 - **Progression**: `7641c99` --> `a586c08` --> `7d24065`
