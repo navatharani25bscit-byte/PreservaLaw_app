@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [797647d] - 2026-12-30 13:24:47 IST
+
+- **Progression**: `52e7c3b` --> `9d8b0ba` --> `797647d`
+- **Old Commit Hash**: `52e7c3b` (changelog commit: `9d8b0ba`)
+- **New Commit Hash**: `797647d`
+- **Timestamp (IST)**: `2026-12-30 13:24:47 IST`
+- **Commit Message**: `feat(nav): add responsive navbar and dashboard, learn, guide, resources, and quiz pages`
+
+### Progression Summary
+Built a responsive navigation bar with Home, Dashboard, Learn, Preservation Guide, Resources, Quiz, and a Sections dropdown linking to homepage sections.
+Added a mobile hamburger menu, active-link indicators, and keyboard/outside-click dismissal.
+Created dedicated Dashboard, Preservation Guide (persistent checklist), Resources (standards and topic cards), and Quiz (scored 5-question concept check) pages, plus search and completion tracking on Learn.
+Persisted progress in localStorage, logged prompt #7, and verified with passing build and zero-warning oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__13-00-23.log) shows the user typing the responsive navigation bar prompt with Home, dashboard, learn, preservation guide, resources, quiz, and sections, followed by "commit_it".
+The log also records "yes" typed in VS Code to confirm the suggested commit message.
+These recorded keystrokes directly match the navbar and page additions committed here.
+No unrelated files or secrets appear in the recorded session.
+
+---
+
 ## [52e7c3b] - 2026-12-30 13:04:58 IST
 
 - **Progression**: `d42a013` --> `91bbbfa` --> `52e7c3b`
