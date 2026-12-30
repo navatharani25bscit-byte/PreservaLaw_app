@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e4fa9a0] - 2026-12-30 20:00:22 IST
+
+- **Progression**: `6153652` --> `f2f1ffc` --> `e4fa9a0`
+- **Old Commit Hash**: `6153652` (changelog commit: `f2f1ffc`)
+- **New Commit Hash**: `e4fa9a0`
+- **Timestamp (IST)**: `2026-12-30 20:00:22 IST`
+- **Commit Message**: `feat(bookmarks): save lessons and legal references with a searchable saved library`
+
+### Progression Summary
+Added bookmark buttons across topics, concepts, evidence types, case examples, principles, hash integrity points, glossary terms, and legal references.
+Introduced a Saved library page and dashboard section with search, type filtering, open-in-context navigation, and removal.
+Persisted bookmarks in localStorage with automatic migration of legacy topic-only bookmarks.
+Logged prompt #21 and verified the change with passing build and oxlint.
+
+### Keylogger Report
+Keylog (2026-12-30__19-39-39.log) shows the user requesting to allow bookmarking important lessons and legal references and access saved content later, followed by "commit_it".
+The newest keylog (2026-12-30__20-00-14.log) records the "yes" confirmation for the suggested commit message.
+These recorded inputs match the bookmark buttons, Saved library, and dashboard changes committed here.
+No unrelated files or secrets were recorded in this session.
+
+---
+
 ## [6153652] - 2026-12-30 19:48:44 IST
 
 - **Progression**: `ef17a81` --> `f9fb33e` --> `6153652`
