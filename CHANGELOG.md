@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4f641bf] - 2026-12-30 17:39:25 IST
+
+- **Progression**: `349dfc7` --> `bd8e6dc` --> `4f641bf`
+- **Old Commit Hash**: `349dfc7` (changelog commit: `bd8e6dc`)
+- **New Commit Hash**: `4f641bf`
+- **Timestamp (IST)**: `2026-12-30 17:39:25 IST`
+- **Commit Message**: `feat(search): add global search across topics, guides, and legal references`
+
+### Progression Summary
+Added a global header search bar to find topics, definitions, guides, examples, and legal references across the app.
+Built a unified search index from app data and a dropdown showing type, category, snippet, and keyboard selection.
+Selecting a result navigates to the matching page/section and opens the related topic where applicable.
+Added section anchors and responsive search styling; build and oxlint pass.
+
+### Keylogger Report
+Latest keylog (2026-12-30__17-33-02.log) is sparse, recording a lock-screen window followed by VS Code on README.md and a "yes" confirmation.
+The recorded "yes" aligns with the user's commit confirmation for the requested global search feature.
+No detailed keystroke trace of the search request appears in this newest log segment.
+No unrelated source files or secrets were recorded in this session.
+
+---
+
 ## [349dfc7] - 2026-12-30 15:47:07 IST
 
 - **Progression**: `25fc4ee` --> `206e0b9` --> `349dfc7`
