@@ -63,3 +63,6 @@
 
 ## 21. Bookmark Important Lessons and Legal References
 - **Prompt:** Allow users to bookmark important lessons and legal references and access their saved content later. commit it
+
+## 22. Learning Progress Tracking
+- **Prompt:** Add learning progress tracking with completed lessons,quiz history and recently viewed topics using localStorage. commit it

@@ -1,4 +1,5 @@
 import BookmarkButton from './BookmarkButton'
+import LessonCompleteButton from './LessonCompleteButton'
 
 const ICONS = {
   mail: (
@@ -43,7 +44,7 @@ const ICONS = {
   ),
 }
 
-export default function EvidenceTypeCard({ item, bookmarks = [], onToggleBookmark }) {
+export default function EvidenceTypeCard({ item, bookmarks = [], onToggleBookmark, completedLessons = [], onToggleComplete }) {
   return (
     <article className="evidence-type-card">
       <div className="evidence-type-card__header">
@@ -52,12 +53,20 @@ export default function EvidenceTypeCard({ item, bookmarks = [], onToggleBookmar
           <h3 className="evidence-type-card__title">{item.title}</h3>
           <p className="evidence-type-card__summary">{item.summary}</p>
         </div>
-        <BookmarkButton
-          bookmarkId={`evidence-${item.id}`}
-          title={item.title}
-          bookmarks={bookmarks}
-          onToggleBookmark={onToggleBookmark}
-        />
+        <div className="card-actions">
+          <LessonCompleteButton
+            lessonId={`evidence-${item.id}`}
+            title={item.title}
+            completedLessons={completedLessons}
+            onToggleComplete={onToggleComplete}
+          />
+          <BookmarkButton
+            bookmarkId={`evidence-${item.id}`}
+            title={item.title}
+            bookmarks={bookmarks}
+            onToggleBookmark={onToggleBookmark}
+          />
+        </div>
       </div>
       <ul className="evidence-type-card__points">
         {item.points.map((point) => (

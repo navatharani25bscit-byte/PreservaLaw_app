@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import Badge from '../components/Badge'
 import BookmarkButton from '../components/BookmarkButton'
+import LessonCompleteButton from '../components/LessonCompleteButton'
 import Card from '../components/Card'
 import { GLOSSARY_TERMS } from '../data/glossary'
 
@@ -11,7 +12,7 @@ const SORTED = [...GLOSSARY_TERMS].sort((a, b) =>
 const CATEGORIES = [...new Set(SORTED.map((item) => item.category))].sort()
 const LETTERS = [...new Set(SORTED.map((item) => item.term[0].toUpperCase()))].sort()
 
-export default function GlossaryPage({ bookmarks = [], onToggleBookmark }) {
+export default function GlossaryPage({ bookmarks = [], onToggleBookmark, completedLessons = [], onToggleComplete }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All')
 
@@ -105,13 +106,20 @@ export default function GlossaryPage({ bookmarks = [], onToggleBookmark }) {
                   <div className="glossary-item__head">
                     <h3>{item.term}</h3>
                     <Badge variant="outline">{item.category}</Badge>
-                    <BookmarkButton
-                      bookmarkId={`glossary-${item.term}`}
-                      title={item.term}
-                      bookmarks={bookmarks}
-                      onToggleBookmark={onToggleBookmark}
-                      className="glossary-item__bookmark"
-                    />
+                    <div className="card-actions glossary-item__actions">
+                      <LessonCompleteButton
+                        lessonId={`glossary-${item.term}`}
+                        title={item.term}
+                        completedLessons={completedLessons}
+                        onToggleComplete={onToggleComplete}
+                      />
+                      <BookmarkButton
+                        bookmarkId={`glossary-${item.term}`}
+                        title={item.term}
+                        bookmarks={bookmarks}
+                        onToggleBookmark={onToggleBookmark}
+                      />
+                    </div>
                   </div>
                   <p>{item.definition}</p>
                 </div>

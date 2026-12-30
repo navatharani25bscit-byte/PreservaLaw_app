@@ -6,12 +6,13 @@ import TopicCard from '../components/TopicCard'
 import ConceptCard from '../components/ConceptCard'
 import EvidenceTypeCard from '../components/EvidenceTypeCard'
 import BookmarkButton from '../components/BookmarkButton'
+import LessonCompleteButton from '../components/LessonCompleteButton'
 import SectionHeading from '../components/SectionHeading'
 import { CONCEPTS } from '../data/concepts'
 import { EVIDENCE_TYPES } from '../data/evidenceTypes'
 import { CASE_EXAMPLES } from '../data/caseExamples'
 
-export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, completedTopics = [], onToggleComplete, bookmarks = [], onToggleBookmark }) {
+export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, completedTopics = [], onToggleComplete, bookmarks = [], onToggleBookmark, completedLessons = [], onToggleCompleteLesson }) {
   const [query, setQuery] = useState('')
 
   const filtered = topics.filter((topic) => {
@@ -48,6 +49,8 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
               concept={concept}
               bookmarks={bookmarks}
               onToggleBookmark={onToggleBookmark}
+              completedLessons={completedLessons}
+              onToggleComplete={onToggleCompleteLesson}
             />
           ))}
         </div>
@@ -67,6 +70,8 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
               item={item}
               bookmarks={bookmarks}
               onToggleBookmark={onToggleBookmark}
+              completedLessons={completedLessons}
+              onToggleComplete={onToggleCompleteLesson}
             />
           ))}
         </div>
@@ -84,12 +89,20 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
             <article key={item.id} className="case-example-card">
               <div className="case-example-card__top">
                 <h3 className="case-example-card__title">{item.title}</h3>
-                <BookmarkButton
-                  bookmarkId={`example-${item.id}`}
-                  title={item.title}
-                  bookmarks={bookmarks}
-                  onToggleBookmark={onToggleBookmark}
-                />
+                <div className="card-actions">
+                  <LessonCompleteButton
+                    lessonId={`example-${item.id}`}
+                    title={item.title}
+                    completedLessons={completedLessons}
+                    onToggleComplete={onToggleCompleteLesson}
+                  />
+                  <BookmarkButton
+                    bookmarkId={`example-${item.id}`}
+                    title={item.title}
+                    bookmarks={bookmarks}
+                    onToggleBookmark={onToggleBookmark}
+                  />
+                </div>
               </div>
               <p className="case-example-card__label">Situation</p>
               <p className="case-example-card__text">{item.situation}</p>
@@ -147,6 +160,8 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
                   onSelect={onSelectTopic}
                   isBookmarked={bookmarks.includes(`topic-${topic.id}`)}
                   onToggleBookmark={onToggleBookmark}
+                  isCompleted={completedLessons.includes(`topic-${topic.id}`)}
+                  onToggleComplete={onToggleCompleteLesson}
                 />
               </div>
             )
@@ -160,6 +175,11 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
               subtitle={selected.category}
               footer={
                 <div className="detail-footer">
+                  {onToggleCompleteLesson && (
+                    <Button variant={completedLessons.includes(`topic-${selected.id}`) ? 'secondary' : 'primary'} onClick={() => onToggleCompleteLesson(`topic-${selected.id}`)}>
+                      {completedLessons.includes(`topic-${selected.id}`) ? '✓ Lesson completed' : 'Mark lesson as completed'}
+                    </Button>
+                  )}
                   {onToggleBookmark && (
                     <Button variant="secondary" onClick={() => onToggleBookmark(`topic-${selected.id}`)}>
                       {bookmarks.includes(`topic-${selected.id}`) ? 'Remove bookmark' : 'Bookmark topic'}

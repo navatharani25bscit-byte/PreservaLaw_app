@@ -2277,3 +2277,119 @@ section[id] {
   cursor: pointer;
   text-decoration: underline;
 }
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.complete-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.complete-btn:hover {
+  color: #2e7d52;
+  border-color: #62ad82;
+  background: #eaf6ee;
+}
+
+.complete-btn.is-done {
+  color: #fff;
+  border-color: #2e7d52;
+  background: #2e7d52;
+}
+
+.glossary-item__actions {
+  margin-left: auto;
+}
+
+.progress-breakdown__grid,
+.quiz-history-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.progress-breakdown__item {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+}
+
+.progress-breakdown__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--navy-900);
+  margin-bottom: 0.55rem;
+}
+
+.progress-breakdown__head span {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.score-list--full .score-list__item {
+  flex-wrap: wrap;
+}
+
+.recent-view-list,
+.recent-view-list__item {
+  list-style: none;
+}
+
+.recent-view-list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.recent-view-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #eee8dc;
+}
+
+.recent-view-list__item:last-child {
+  border-bottom: none;
+}
+
+.recent-view-list__name {
+  flex: 1 1 260px;
+  text-align: left;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--navy-900);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recent-view-list__name:hover {
+  color: var(--gold-600);
+  text-decoration: underline;
+}
+
+.recent-view-list__time {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-left: auto;
+}

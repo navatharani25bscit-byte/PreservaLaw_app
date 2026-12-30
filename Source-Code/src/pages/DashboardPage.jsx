@@ -3,20 +3,8 @@ import Button from '../components/Button'
 import Card from '../components/Card'
 import TopicCard from '../components/TopicCard'
 import { PRESERVATION_STAGES } from '../data/guide'
-import { SEARCH_INDEX } from '../data/searchIndex'
-
-function formatRelativeTime(iso) {
-  const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return 'Recently'
-  const diffMs = Date.now() - date.getTime()
-  const minutes = Math.floor(diffMs / 60000)
-  if (minutes < 1) return 'Just now'
-  if (minutes < 60) return `${minutes} min ago`
-  const hours = Math.floor(minutes / 60)
-  if (hours < 24) return `${hours} hr ago`
-  const days = Math.floor(hours / 24)
-  return `${days} day${days === 1 ? '' : 's'} ago`
-}
+import { COMPLETABLE_LESSONS, SEARCH_INDEX } from '../data/searchIndex'
+import { formatRelativeTime } from '../utils/time'
 
 function activityIcon(type) {
   switch (type) {
@@ -30,10 +18,12 @@ function activityIcon(type) {
 export default function DashboardPage({
   topics,
   completedTopics,
+  completedLessons = [],
   completedChecks,
   quizBest,
   quizHistory = [],
   bookmarks = [],
+  recentlyViewed = [],
   recentActivities = [],
   onSelectTopic,
   onNavigate,
@@ -41,7 +31,9 @@ export default function DashboardPage({
   onToggleBookmark,
 }) {
   const totalChecks = PRESERVATION_STAGES.reduce((sum, s) => sum + s.items.length, 0)
-  const learnPct = topics.length ? Math.round((completedTopics.length / topics.length) * 100) : 0
+  const lessonPct = COMPLETABLE_LESSONS.length
+    ? Math.round((completedLessons.length / COMPLETABLE_LESSONS.length) * 100)
+    : 0
   const guidePct = totalChecks ? Math.round((completedChecks.length / totalChecks) * 100) : 0
   const byId = new Map(SEARCH_INDEX.map((entry) => [entry.id, entry]))
   const savedItems = bookmarks.map((id) => byId.get(id)).filter(Boolean)
@@ -56,10 +48,10 @@ export default function DashboardPage({
       </div>
 
       <div className="stats-grid">
-        <Card title="Learning progress" subtitle="Topics completed">
-          <p className="stat-value">{learnPct}%</p>
-          <div className="progress-bar"><div className="progress-bar__fill" style={{ width: `${learnPct}%` }} /></div>
-          <p className="ref-muted">{completedTopics.length} of {topics.length} topics completed</p>
+        <Card title="Learning progress" subtitle="Lessons completed">
+          <p className="stat-value">{lessonPct}%</p>
+          <div className="progress-bar"><div className="progress-bar__fill" style={{ width: `${lessonPct}%` }} /></div>
+          <p className="ref-muted">{completedLessons.length} of {COMPLETABLE_LESSONS.length} lessons completed</p>
         </Card>
         <Card title="Completed topics" subtitle="Learn">
           <p className="stat-value">{completedTopics.length} <span className="stat-muted">/ {topics.length}</span></p>
@@ -175,10 +167,41 @@ export default function DashboardPage({
                 onSelect={onSelectTopic}
                 isBookmarked={bookmarks.includes(`topic-${topic.id}`)}
                 onToggleBookmark={onToggleBookmark}
+                isCompleted={completedLessons.includes(`topic-${topic.id}`)}
               />
             ))}
           </div>
         </div>
+      )}
+
+      <div className="section__heading">
+        <h2>Recently viewed</h2>
+        <p>Topics and references you opened most recently, saved on this device.</p>
+      </div>
+      {recentlyViewed.length === 0 ? (
+        <Card>
+          <p className="ref-muted">No recently viewed topics yet. Open a lesson from Learn to start your history.</p>
+        </Card>
+      ) : (
+        <Card>
+          <ul className="recent-view-list">
+            {recentlyViewed.slice(0, 6).map((view) => {
+              const entry = byId.get(view.id)
+              return (
+                <li key={view.id} className="recent-view-list__item">
+                  <button type="button" className="recent-view-list__name" onClick={() => entry ? onOpen(entry) : onNavigate(view.page || 'learn')}>
+                    {view.title}
+                  </button>
+                  <Badge variant="outline">{view.type}</Badge>
+                  <span className="recent-view-list__time">{formatRelativeTime(view.at)}</span>
+                </li>
+              )
+            })}
+          </ul>
+          <p className="ref-muted guide-summary">
+            <button type="button" className="text-link" onClick={() => onNavigate('progress')}>View full progress & history →</button>
+          </p>
+        </Card>
       )}
 
       <div className="section__heading">

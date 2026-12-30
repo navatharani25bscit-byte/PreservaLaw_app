@@ -1,5 +1,6 @@
 import Badge from '../components/Badge'
 import BookmarkButton from '../components/BookmarkButton'
+import LessonCompleteButton from '../components/LessonCompleteButton'
 import Card from '../components/Card'
 import SectionHeading from '../components/SectionHeading'
 import {
@@ -13,7 +14,24 @@ import {
   VERIFIED_SOURCES,
 } from '../data/legalAwareness'
 
-export default function LegalAwarenessPage({ bookmarks = [], onToggleBookmark }) {
+export default function LegalAwarenessPage({ bookmarks = [], onToggleBookmark, completedLessons = [], onToggleComplete }) {
+  const renderActions = (lessonId, title) => (
+    <div className="card-actions">
+      <LessonCompleteButton
+        lessonId={lessonId}
+        title={title}
+        completedLessons={completedLessons}
+        onToggleComplete={onToggleComplete}
+      />
+      <BookmarkButton
+        bookmarkId={lessonId}
+        title={title}
+        bookmarks={bookmarks}
+        onToggleBookmark={onToggleBookmark}
+      />
+    </div>
+  )
+
   return (
     <div className="page container section">
       <div className="section__heading">
@@ -46,14 +64,7 @@ export default function LegalAwarenessPage({ bookmarks = [], onToggleBookmark })
             key={item.act}
             title={item.act}
             subtitle={`${item.role} · replaces ${item.replaces}`}
-            action={
-              <BookmarkButton
-                bookmarkId={`legal-framework-${item.act}`}
-                title={item.act}
-                bookmarks={bookmarks}
-                onToggleBookmark={onToggleBookmark}
-              />
-            }
+            action={renderActions(`legal-framework-${item.act}`, item.act)}
           >
             <p>{item.detail}</p>
           </Card>
@@ -75,7 +86,7 @@ export default function LegalAwarenessPage({ bookmarks = [], onToggleBookmark })
                 <th>Provision</th>
                 <th>Rule</th>
                 <th>What it means</th>
-                <th>Save</th>
+                <th>Track</th>
               </tr>
             </thead>
             <tbody>
@@ -84,14 +95,7 @@ export default function LegalAwarenessPage({ bookmarks = [], onToggleBookmark })
                   <td><strong className="meta-mono">{item.section}</strong></td>
                   <td><strong>{item.title}</strong></td>
                   <td>{item.detail}</td>
-                  <td>
-                    <BookmarkButton
-                      bookmarkId={`legal-bsa-${item.section}`}
-                      title={`${item.section} — ${item.title}`}
-                      bookmarks={bookmarks}
-                      onToggleBookmark={onToggleBookmark}
-                    />
-                  </td>
+                  <td>{renderActions(`legal-bsa-${item.section}`, `${item.section} — ${item.title}`)}</td>
                 </tr>
               ))}
             </tbody>
@@ -111,14 +115,7 @@ export default function LegalAwarenessPage({ bookmarks = [], onToggleBookmark })
           <Card
             key={item.source}
             title={item.source}
-            action={
-              <BookmarkButton
-                bookmarkId={`legal-related-${item.source}`}
-                title={item.source}
-                bookmarks={bookmarks}
-                onToggleBookmark={onToggleBookmark}
-              />
-            }
+            action={renderActions(`legal-related-${item.source}`, item.source)}
           >
             <p>{item.detail}</p>
           </Card>
@@ -138,14 +135,7 @@ export default function LegalAwarenessPage({ bookmarks = [], onToggleBookmark })
             key={item.case}
             title={item.case}
             subtitle={item.citation}
-            action={
-              <BookmarkButton
-                bookmarkId={`legal-case-${item.citation}`}
-                title={item.case}
-                bookmarks={bookmarks}
-                onToggleBookmark={onToggleBookmark}
-              />
-            }
+            action={renderActions(`legal-case-${item.citation}`, item.case)}
           >
             <p>{item.principle}</p>
           </Card>
@@ -161,14 +151,7 @@ export default function LegalAwarenessPage({ bookmarks = [], onToggleBookmark })
       </div>
       <Card
         title={LEGACY_REFERENCE.title}
-        action={
-          <BookmarkButton
-            bookmarkId="legal-legacy"
-            title={LEGACY_REFERENCE.title}
-            bookmarks={bookmarks}
-            onToggleBookmark={onToggleBookmark}
-          />
-        }
+        action={renderActions('legal-legacy', LEGACY_REFERENCE.title)}
       >
         <p>{LEGACY_REFERENCE.text}</p>
       </Card>

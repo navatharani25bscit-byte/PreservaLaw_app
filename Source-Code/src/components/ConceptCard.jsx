@@ -1,4 +1,5 @@
 import BookmarkButton from './BookmarkButton'
+import LessonCompleteButton from './LessonCompleteButton'
 
 const ICONS = {
   file: (
@@ -37,17 +38,25 @@ const ICONS = {
   ),
 }
 
-export default function ConceptCard({ concept, bookmarks = [], onToggleBookmark }) {
+export default function ConceptCard({ concept, bookmarks = [], onToggleBookmark, completedLessons = [], onToggleComplete }) {
   return (
     <article className="concept-card">
       <div className="concept-card__top">
         <div className="concept-card__icon">{ICONS[concept.icon] || ICONS.file}</div>
-        <BookmarkButton
-          bookmarkId={`definition-${concept.id}`}
-          title={concept.title}
-          bookmarks={bookmarks}
-          onToggleBookmark={onToggleBookmark}
-        />
+        <div className="card-actions">
+          <LessonCompleteButton
+            lessonId={`definition-${concept.id}`}
+            title={concept.title}
+            completedLessons={completedLessons}
+            onToggleComplete={onToggleComplete}
+          />
+          <BookmarkButton
+            bookmarkId={`definition-${concept.id}`}
+            title={concept.title}
+            bookmarks={bookmarks}
+            onToggleBookmark={onToggleBookmark}
+          />
+        </div>
       </div>
       <h3 className="concept-card__title">{concept.title}</h3>
       <p className="concept-card__plain">{concept.plain}</p>

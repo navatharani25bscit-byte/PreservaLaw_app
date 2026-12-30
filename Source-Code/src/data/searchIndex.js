@@ -39,6 +39,7 @@ TOPICS.forEach((topic) =>
     page: 'learn',
     sectionId: 'topic-explorer',
     topicId: topic.id,
+    completable: true,
   }),
 )
 
@@ -51,6 +52,7 @@ CONCEPTS.forEach((concept) =>
     text: asText(concept.plain, concept.detail),
     page: 'learn',
     sectionId: 'core-concepts',
+    completable: true,
   }),
 )
 
@@ -63,6 +65,7 @@ EVIDENCE_TYPES.forEach((item) =>
     text: asText(item.summary, item.points),
     page: 'learn',
     sectionId: 'evidence-types',
+    completable: true,
   }),
 )
 
@@ -75,6 +78,7 @@ CASE_EXAMPLES.forEach((item) =>
     text: asText(item.situation, item.applies, item.actions, item.lesson),
     page: 'learn',
     sectionId: 'case-examples',
+    completable: true,
   }),
 )
 
@@ -87,6 +91,7 @@ PRESERVATION_PRINCIPLES.forEach((item) =>
     text: asText(item.summary, item.points),
     page: 'preservation',
     sectionId: 'core-principles',
+    completable: true,
   }),
 )
 
@@ -99,6 +104,7 @@ HASH_POINTS.forEach((item) =>
     text: item.text,
     page: 'preservation',
     sectionId: 'data-integrity',
+    completable: true,
   }),
 )
 
@@ -110,6 +116,7 @@ add({
   text: asText(HASH_EXAMPLE.original, HASH_EXAMPLE.unchanged, HASH_EXAMPLE.changed),
   page: 'preservation',
   sectionId: 'data-integrity',
+  completable: true,
 })
 
 PRESERVATION_STAGES.forEach((stage) => {
@@ -229,6 +236,7 @@ LEGAL_FRAMEWORK.forEach((item) =>
     text: asText(item.replaces, item.detail),
     page: 'legal-awareness',
     sectionId: 'legal-framework',
+    completable: true,
   }),
 )
 
@@ -241,6 +249,7 @@ BSA_PROVISIONS.forEach((item) =>
     text: item.detail,
     page: 'legal-awareness',
     sectionId: 'legal-bsa',
+    completable: true,
   }),
 )
 
@@ -253,6 +262,7 @@ RELATED_LAWS.forEach((item) =>
     text: item.detail,
     page: 'legal-awareness',
     sectionId: 'legal-related',
+    completable: true,
   }),
 )
 
@@ -265,6 +275,7 @@ LANDMARK_JUDGMENTS.forEach((item) =>
     text: item.principle,
     page: 'legal-awareness',
     sectionId: 'legal-judgments',
+    completable: true,
   }),
 )
 
@@ -276,6 +287,7 @@ add({
   text: LEGACY_REFERENCE.text,
   page: 'legal-awareness',
   sectionId: 'legal-transition',
+  completable: true,
 })
 
 VERIFIED_SOURCES.forEach((source, index) =>
@@ -311,10 +323,13 @@ GLOSSARY_TERMS.forEach((item) =>
     text: item.definition,
     page: 'glossary',
     sectionId: 'glossary-top',
+    completable: true,
   }),
 )
 
 export const SEARCH_INDEX = entries
+export const COMPLETABLE_LESSONS = entries.filter((entry) => entry.completable)
+export const LESSON_BY_ID = new Map(entries.map((entry) => [entry.id, entry]))
 
 export function searchContent(query, limit = 8) {
   const q = query.trim().toLowerCase()
