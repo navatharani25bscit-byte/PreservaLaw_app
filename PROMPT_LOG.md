@@ -48,3 +48,6 @@
 
 ## 16. Real-World-Inspired Fictional Examples
 - **Prompt:** Add real-world-inspired fictional educational examples showing how digital evidence preservation concepts apply in different situations. Commit it
+
+## 17. Legal Awareness Section
+- **Prompt:** Create a legal awareness section explaining relevant Indian digital evidence laws with verifies legal references. commit it

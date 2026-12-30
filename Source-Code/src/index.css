@@ -1838,3 +1838,43 @@ section[id] {
   font-size: 0.9rem;
   color: var(--navy-800);
 }
+
+.legal-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  background: var(--gold-100);
+  border: 1px solid var(--gold-500);
+  border-radius: 12px;
+}
+
+.legal-notice p {
+  margin: 0;
+  flex: 1 1 420px;
+  font-size: 0.92rem;
+  color: var(--navy-800);
+}
+
+.legal-case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.legal-source-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: #2c394d;
+  font-size: 0.93rem;
+}
+
+.legal-source-list li {
+  margin-bottom: 0.55rem;
+}
+
+.legal-source-list li:last-child {
+  margin-bottom: 0;
+}
