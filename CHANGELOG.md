@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5810f2d] - 2026-12-30 14:08:19 IST
+
+- **Progression**: `797647d` --> `521ecb7` --> `5810f2d`
+- **Old Commit Hash**: `797647d` (changelog commit: `521ecb7`)
+- **New Commit Hash**: `5810f2d`
+- **Timestamp (IST)**: `2026-12-30 14:08:19 IST`
+- **Commit Message**: `feat(dashboard): add progress, bookmarks, quiz scores, and recent activity tracking`
+
+### Progression Summary
+Expanded the Dashboard to show learning progress percentage, completed-topic status, and a preservation checklist summary.
+Added topic bookmarking across Dashboard/Learn with bookmark toggles on topic cards and detail view.
+Added quiz score history and best-score display plus a recent-activity feed for topic, bookmark, quiz, and guide actions.
+Persisted bookmarks, quiz history, and recent activities in localStorage; logged prompt #8; build and oxlint pass.
+
+### Keylogger Report
+Latest keylog (2026-12-30__14-01-08.log) shows the user typing the dashboard prompt requesting learning progress, completed topics, bookmarks, quiz scores, and recent activities.
+The log also captures the user correcting "activities" to "recent activities" and typing "commit_it" then "yes".
+These recorded inputs align with the dashboard enhancements and the confirmed commit for this prompt.
+No unrelated source files or secrets were present in the recorded session.
+
+---
+
 ## [797647d] - 2026-12-30 13:24:47 IST
 
 - **Progression**: `52e7c3b` --> `9d8b0ba` --> `797647d`
