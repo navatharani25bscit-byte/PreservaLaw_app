@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [25fc4ee] - 2026-12-30 15:27:38 IST
+
+- **Progression**: `e844520` --> `354dc5b` --> `25fc4ee`
+- **Old Commit Hash**: `e844520` (changelog commit: `354dc5b`)
+- **New Commit Hash**: `25fc4ee`
+- **Timestamp (IST)**: `2026-12-30 15:27:38 IST`
+- **Commit Message**: `feat(learn): add real-world-inspired fictional digital evidence examples`
+
+### Progression Summary
+Added real-world-inspired fictional case examples to the Learning Centre showing preservation concepts in action.
+Included four situations: workplace email hold, mobile photo metadata, CCTV overwrite, and deleted social media post.
+Each example lists the situation, concepts applied, good preservation actions, and a short lesson learned.
+Logged prompt #16 and verified the change with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__15-00-00.log) shows the user requesting real-world-inspired fictional educational examples of how digital evidence preservation concepts apply in different situations.
+The log records "Commit_it" and a "yes" confirmation in VS Code for the suggested commit.
+These recorded inputs match the case-example data and Learning Centre additions committed here.
+No unrelated source files or secrets were recorded in this session.
+
+---
+
 ## [e844520] - 2026-12-30 15:08:19 IST
 
 - **Progression**: `17a8f21` --> `c4c1f23` --> `e844520`
