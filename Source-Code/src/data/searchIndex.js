@@ -17,6 +17,7 @@ import {
   VERIFIED_SOURCES,
 } from './legalAwareness'
 import { STANDARDS } from './standards'
+import { GLOSSARY_TERMS } from './glossary'
 
 const asText = (...parts) =>
   parts
@@ -298,6 +299,18 @@ STANDARDS.forEach((item) =>
     text: asText(item.title, item.detail),
     page: 'resources',
     sectionId: 'resources-standards',
+  }),
+)
+
+GLOSSARY_TERMS.forEach((item) =>
+  add({
+    id: `glossary-${item.term}`,
+    title: item.term,
+    type: 'Definition',
+    category: `Glossary · ${item.category}`,
+    text: item.definition,
+    page: 'glossary',
+    sectionId: 'glossary-top',
   }),
 )
 

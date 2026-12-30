@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { id: 'preservation', label: 'Preservation Guide' },
   { id: 'chain-of-custody', label: 'Chain of Custody' },
   { id: 'metadata', label: 'Metadata' },
+  { id: 'glossary', label: 'Glossary' },
   { id: 'legal-awareness', label: 'Legal Awareness' },
   { id: 'resources', label: 'Resources' },
   { id: 'quiz', label: 'Quiz' },

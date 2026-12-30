@@ -9,6 +9,7 @@ import QuizPage from './pages/QuizPage'
 import ChainOfCustodyPage from './pages/ChainOfCustodyPage'
 import MetadataPage from './pages/MetadataPage'
 import LegalAwarenessPage from './pages/LegalAwarenessPage'
+import GlossaryPage from './pages/GlossaryPage'
 import { TOPICS } from './data/topics'
 import { loadFromStorage, saveToStorage } from './utils/storage'
 
@@ -202,6 +203,7 @@ export default function App() {
       {activePage === 'chain-of-custody' && <ChainOfCustodyPage />}
       {activePage === 'metadata' && <MetadataPage />}
       {activePage === 'legal-awareness' && <LegalAwarenessPage />}
+      {activePage === 'glossary' && <GlossaryPage />}
       {activePage === 'resources' && <ResourcesPage topics={TOPICS} />}
       {activePage === 'quiz' && <QuizPage onQuizComplete={handleQuizComplete} />}
     </Layout>

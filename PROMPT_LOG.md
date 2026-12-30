@@ -57,3 +57,6 @@
 
 ## 19. Interactive Multiple-Choice Quiz
 - **Prompt:** Create an interactive multiple-choice quiz about digital evidence preservation with answers, explanations and final scores. commit it
+
+## 20. Alphabetical Glossary
+- **Prompt:** Create an alphabetical glossary od digital evidence and legal terminology with simple definitions and search functionality. commit it

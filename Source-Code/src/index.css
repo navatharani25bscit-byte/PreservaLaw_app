@@ -2038,3 +2038,130 @@ section[id] {
 .quiz-review__answer span {
   font-weight: 600;
 }
+.glossary-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 0.8rem;
+}
+
+.glossary-controls__search {
+  position: relative;
+  flex: 1 1 320px;
+}
+
+.glossary-controls__search input,
+.glossary-controls__filter select {
+  width: 100%;
+  padding: 0.68rem 0.9rem;
+  border: 1px solid #cfd8e3;
+  border-radius: 10px;
+  background: #fbfaf7;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  min-height: 42px;
+}
+
+.glossary-controls__search input {
+  padding-right: 2.4rem;
+}
+
+.glossary-controls__search input:focus,
+.glossary-controls__filter select:focus {
+  outline: 2px solid rgba(201, 162, 74, 0.35);
+  border-color: var(--gold-500);
+  background: #fff;
+}
+
+.glossary-controls__filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 0 1 220px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.glossary-count {
+  margin: 0 0 0.9rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.glossary-alphabet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.glossary-alphabet button {
+  min-width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fbfaf7;
+  color: var(--navy-800);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.glossary-alphabet button:hover {
+  border-color: var(--gold-500);
+  background: var(--gold-100);
+}
+
+.glossary-group {
+  margin-top: 2rem;
+  scroll-margin-top: 120px;
+}
+
+.glossary-group__letter {
+  display: inline-block;
+  margin: 0 0 0.8rem;
+  padding: 0.2rem 0.85rem;
+  border-radius: 8px;
+  background: var(--navy-900);
+  color: #fff;
+  font-size: 1.35rem;
+}
+
+.glossary-group__items {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.glossary-item {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 4px 14px rgba(14, 32, 59, 0.03);
+}
+
+.glossary-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.glossary-item__head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--navy-900);
+}
+
+.glossary-item p {
+  margin: 0;
+  color: #2c394d;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
