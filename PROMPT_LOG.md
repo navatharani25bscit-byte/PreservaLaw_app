@@ -15,3 +15,6 @@
 
 ## 5. Premium Legal-Tech Theme
 - **Prompt:** Apply a premium legal-tech theme using premium colours with modern typography and elegant styling. commit this
+
+## 6. Professional Homepage & Digital Evidence Illustrations
+- **Prompt:** Design a unique professional homepage with the tagline "Every Digital Detail Matters" , attractive hero section ,digital evidence illustrations and Get Started button. commit it
