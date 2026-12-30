@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6153652] - 2026-12-30 19:48:44 IST
+
+- **Progression**: `ef17a81` --> `f9fb33e` --> `6153652`
+- **Old Commit Hash**: `ef17a81` (changelog commit: `f9fb33e`)
+- **New Commit Hash**: `6153652`
+- **Timestamp (IST)**: `2026-12-30 19:48:44 IST`
+- **Commit Message**: `feat(glossary): add alphabetical digital evidence and legal terminology glossary with search`
+
+### Progression Summary
+Added an alphabetical glossary of 34 digital evidence, preservation, and legal terms with simple definitions.
+Included live search across terms and definitions, a category filter, and A–Z letter jump links.
+Added the Glossary page to navigation and indexed its definitions in global search.
+Logged prompt #20 and verified the change with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__19-39-39.log) shows the user requesting an alphabetical glossary of digital evidence and legal terminology with simple definitions and search functionality.
+The log records "commit_it" and a "yes" confirmation in VS Code for the suggested commit.
+These recorded inputs match the glossary data, page, and search-index changes committed here.
+No unrelated files or secrets were recorded in this session.
+
+---
+
 ## [ef17a81] - 2026-12-30 19:42:56 IST
 
 - **Progression**: `4f641bf` --> `98c85bd` --> `ef17a81`
