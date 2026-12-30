@@ -1768,3 +1768,11 @@ section[id] {
     gap: 0.3rem;
   }
 }
+
+.doc-record-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}

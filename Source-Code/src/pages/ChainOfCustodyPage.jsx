@@ -1,6 +1,7 @@
 import Card from '../components/Card'
 import SectionHeading from '../components/SectionHeading'
 import { COC_STEPS, COC_TRANSFERS } from '../data/chainOfCustody'
+import { DOCUMENTATION_FIELDS, SAMPLE_RECORDS } from '../data/evidenceDocumentation'
 
 const IMPORTANCE = [
   { title: 'Proves authenticity', text: 'Shows the evidence is the same item that was originally collected, not a substitute or altered copy.' },
@@ -64,6 +65,51 @@ export default function ChainOfCustodyPage() {
           ))}
         </ul>
       </Card>
+
+      <div className="learn-divider">
+        <SectionHeading
+          eyebrow="Evidence documentation"
+          title="Sample documentation records"
+          subtitle="Example records showing clear descriptions, dates, and identification details (fictional)."
+        />
+      </div>
+
+      <Card title="Documentation fields to capture" subtitle="Quick reference">
+        <div className="coc-table-wrap">
+          <table className="coc-table">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>What to record</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DOCUMENTATION_FIELDS.map((row) => (
+                <tr key={row.field}>
+                  <td><strong>{row.field}</strong></td>
+                  <td>{row.description}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
+      <div className="doc-record-grid">
+        {SAMPLE_RECORDS.map((record) => (
+          <Card key={record.id} title={record.id} subtitle="Sample evidence record">
+            <dl className="coc-details">
+              <div className="coc-details__row"><dt>Description</dt><dd>{record.description}</dd></div>
+              <div className="coc-details__row"><dt>Source / location</dt><dd>{record.source}</dd></div>
+              <div className="coc-details__row"><dt>Collected by</dt><dd>{record.collectedBy}</dd></div>
+              <div className="coc-details__row"><dt>Date / time</dt><dd>{record.date}</dd></div>
+              <div className="coc-details__row"><dt>Hash</dt><dd className="meta-mono">{record.hash}</dd></div>
+              <div className="coc-details__row"><dt>Storage</dt><dd>{record.storage}</dd></div>
+              <div className="coc-details__row"><dt>Notes</dt><dd>{record.notes}</dd></div>
+            </dl>
+          </Card>
+        ))}
+      </div>
 
       <div className="learn-divider">
         <SectionHeading
