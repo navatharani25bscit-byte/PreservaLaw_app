@@ -36,3 +36,6 @@
 
 ## 12. Chain of Custody Page
 - **Prompt:** Add a chain of custody page explaining its meaning,importance,documentatio and fictional example. commit it
+
+## 13. Metadata Learning Page
+- **Prompt:** Create a metadate learning page explaining file properties,creation dates,modification dates,file types and meta importance. commit it

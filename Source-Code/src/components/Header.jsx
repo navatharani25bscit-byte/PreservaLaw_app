@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { id: 'learn', label: 'Learn' },
   { id: 'preservation', label: 'Preservation Guide' },
   { id: 'chain-of-custody', label: 'Chain of Custody' },
+  { id: 'metadata', label: 'Metadata' },
   { id: 'resources', label: 'Resources' },
   { id: 'quiz', label: 'Quiz' },
 ]
