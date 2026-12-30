@@ -1,6 +1,7 @@
 export const QUIZ_QUESTIONS = [
   {
     id: 'q1',
+    topic: 'Data Integrity',
     question: 'What does a cryptographic hash (such as SHA-256) primarily verify?',
     options: [
       'That a file has not changed since the hash was recorded',
@@ -13,6 +14,7 @@ export const QUIZ_QUESTIONS = [
   },
   {
     id: 'q2',
+    topic: 'Chain of Custody',
     question: 'What is the purpose of a chain of custody record?',
     options: [
       'To encrypt evidence with a password',
@@ -25,6 +27,7 @@ export const QUIZ_QUESTIONS = [
   },
   {
     id: 'q3',
+    topic: 'Legal Process',
     question: 'When must a legal hold normally be issued?',
     options: [
       'Only after a court delivers a final judgment',
@@ -37,6 +40,7 @@ export const QUIZ_QUESTIONS = [
   },
   {
     id: 'q4',
+    topic: 'Acquisition',
     question: 'Why are write blockers used during forensic imaging?',
     options: [
       'To block network access to the internet',
@@ -49,6 +53,7 @@ export const QUIZ_QUESTIONS = [
   },
   {
     id: 'q5',
+    topic: 'Legal Process',
     question: 'What is spoliation in the context of digital evidence?',
     options: [
       'Creating an exact copy of a hard drive',
@@ -58,5 +63,96 @@ export const QUIZ_QUESTIONS = [
     ],
     answerIndex: 2,
     explanation: 'Spoliation can lead to court sanctions or adverse-inference instructions under rules such as FRCP 37(e).',
+  },
+  {
+    id: 'q6',
+    topic: 'Metadata',
+    question: 'Which file properties are examples of metadata useful for building a timeline?',
+    options: [
+      'Created date, modified date, and author',
+      'File color in the folder view and desktop wallpaper',
+      'Monitor resolution and keyboard language only',
+      'Only the file extension',
+    ],
+    answerIndex: 0,
+    explanation: 'Creation/modification dates and author/origin details help show when and by whom a file was created or changed.',
+  },
+  {
+    id: 'q7',
+    topic: 'Data Integrity',
+    question: 'You recalculate a file’s hash after transfer and it differs from the hash recorded at collection. What does this mean?',
+    options: [
+      'The original file is definitely authentic',
+      'The file changed or was corrupted; integrity is not confirmed',
+      'The file was successfully compressed',
+      'The hash algorithm expired',
+    ],
+    answerIndex: 1,
+    explanation: 'Any change to file content produces a different hash, signalling alteration or corruption that must be investigated.',
+  },
+  {
+    id: 'q8',
+    topic: 'Legal Awareness (India)',
+    question: 'Under Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023, what does the certificate for a computer output record?',
+    options: [
+      'Only the court case number and judge’s name',
+      'The device, process, and hash value, signed in Part A and Part B',
+      'Only a notarized paper printout',
+      'The internet speed of the investigating office',
+    ],
+    answerIndex: 1,
+    explanation: 'The Schedule form requires Part A (party/device in charge) and Part B (expert) signatures plus the hash value.',
+  },
+  {
+    id: 'q9',
+    topic: 'Legal Awareness (India)',
+    question: 'What did the Supreme Court hold in Anvar P.V. v. P.K. Basheer (2014) and Arjun Panditrao Khotkar (2020)?',
+    options: [
+      'Electronic records are never admissible in Indian courts',
+      'A certificate under Section 65B(4) is mandatory for secondary electronic evidence',
+      'Oral evidence always replaces a written certificate',
+      'Screenshots are primary evidence without any supporting record',
+    ],
+    answerIndex: 1,
+    explanation: 'The Court treated the Section 65B certificate as a condition precedent for secondary electronic evidence (now Section 63 BSA).',
+  },
+  {
+    id: 'q10',
+    topic: 'Evidence Types',
+    question: 'When preserving an email as evidence, why should you keep full headers rather than only the message body?',
+    options: [
+      'Headers show routing, sender/recipient, and date details that support authenticity and timelines',
+      'Headers make the email smaller',
+      'Headers hide attachments from review',
+      'Headers are only needed for spam filtering',
+    ],
+    answerIndex: 0,
+    explanation: 'Full headers (From, To, Date, Message-ID, routing) help prove origin, delivery path, and timing.',
+  },
+  {
+    id: 'q11',
+    topic: 'Evidence Types',
+    question: 'Why should a photograph be preserved as its original file instead of a messaging-app screenshot?',
+    options: [
+      'Screenshots are always higher quality',
+      'Originals retain EXIF metadata such as date, device, and sometimes GPS',
+      'Screenshots cannot be opened in court',
+      'Original files are smaller in size',
+    ],
+    answerIndex: 1,
+    explanation: 'Messaging apps often strip EXIF metadata; the original file preserves creation context and provenance.',
+  },
+  {
+    id: 'q12',
+    topic: 'Preservation Guide',
+    question: 'A CCTV system overwrites footage every seven days. What is the best first preservation step?',
+    options: [
+      'Wait until the police request the footage next month',
+      'Identify the camera and time window and export the native video promptly with documented hash and clock details',
+      'Record the monitor with a phone a week later',
+      'Delete older clips to make space',
+    ],
+    answerIndex: 1,
+    explanation: 'Volatile evidence requires prompt identification and defensible export before auto-overwrite, with hash and time-zone records.',
   },
 ]

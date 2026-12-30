@@ -2022,3 +2022,19 @@ section[id] {
     max-width: none;
   }
 }
+.quiz-review__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.quiz-review__answer {
+  margin: 0.3rem 0 !important;
+  color: var(--ink) !important;
+  font-size: 0.9rem !important;
+}
+
+.quiz-review__answer span {
+  font-weight: 600;
+}
