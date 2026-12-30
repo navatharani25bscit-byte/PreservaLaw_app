@@ -13,12 +13,24 @@ const STORAGE_KEYS = {
   completedTopics: 'preservalaw:completedTopics',
   completedChecks: 'preservalaw:guideChecks',
   quizBest: 'preservalaw:quizBest',
+  bookmarks: 'preservalaw:bookmarks',
+  quizHistory: 'preservalaw:quizHistory',
+  recentActivities: 'preservalaw:recentActivities',
 }
 
 function normalizePage(page) {
   if (page === 'topics') return 'learn'
   if (page === 'reference') return 'resources'
   return page
+}
+
+function makeActivity(type, label) {
+  return {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    type,
+    label,
+    at: new Date().toISOString(),
+  }
 }
 
 export default function App() {
@@ -31,6 +43,11 @@ export default function App() {
     loadFromStorage(STORAGE_KEYS.completedChecks, []),
   )
   const [quizBest, setQuizBest] = useState(() => loadFromStorage(STORAGE_KEYS.quizBest, null))
+  const [bookmarks, setBookmarks] = useState(() => loadFromStorage(STORAGE_KEYS.bookmarks, []))
+  const [quizHistory, setQuizHistory] = useState(() => loadFromStorage(STORAGE_KEYS.quizHistory, []))
+  const [recentActivities, setRecentActivities] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.recentActivities, []),
+  )
 
   useEffect(() => {
     saveToStorage(STORAGE_KEYS.completedTopics, completedTopics)
@@ -43,6 +60,22 @@ export default function App() {
   useEffect(() => {
     saveToStorage(STORAGE_KEYS.quizBest, quizBest)
   }, [quizBest])
+
+  useEffect(() => {
+    saveToStorage(STORAGE_KEYS.bookmarks, bookmarks)
+  }, [bookmarks])
+
+  useEffect(() => {
+    saveToStorage(STORAGE_KEYS.quizHistory, quizHistory)
+  }, [quizHistory])
+
+  useEffect(() => {
+    saveToStorage(STORAGE_KEYS.recentActivities, recentActivities)
+  }, [recentActivities])
+
+  const logActivity = (type, label) => {
+    setRecentActivities((prev) => [makeActivity(type, label), ...prev].slice(0, 12))
+  }
 
   const handleNavigate = (page) => {
     setActivePage(normalizePage(page))
@@ -68,9 +101,23 @@ export default function App() {
   }
 
   const handleToggleCompleteTopic = (id) => {
-    setCompletedTopics((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    )
+    const topic = TOPICS.find((t) => t.id === id)
+    const title = topic ? topic.title : 'Topic'
+    setCompletedTopics((prev) => {
+      const isComplete = prev.includes(id)
+      logActivity(isComplete ? 'topic' : 'topic', isComplete ? `Marked "${title}" as incomplete` : `Completed topic: ${title}`)
+      return isComplete ? prev.filter((item) => item !== id) : [...prev, id]
+    })
+  }
+
+  const handleToggleBookmark = (id) => {
+    const topic = TOPICS.find((t) => t.id === id)
+    const title = topic ? topic.title : 'Topic'
+    setBookmarks((prev) => {
+      const isBookmarked = prev.includes(id)
+      logActivity('bookmark', isBookmarked ? `Removed bookmark: ${title}` : `Bookmarked: ${title}`)
+      return isBookmarked ? prev.filter((item) => item !== id) : [...prev, id]
+    })
   }
 
   const handleToggleCheck = (id) => {
@@ -81,6 +128,8 @@ export default function App() {
 
   const handleQuizComplete = (pct) => {
     setQuizBest((prev) => (prev === null ? pct : Math.max(prev, pct)))
+    setQuizHistory((prev) => [{ score: pct, at: new Date().toISOString() }, ...prev].slice(0, 10))
+    logActivity('quiz', `Completed quiz with score ${pct}%`)
   }
 
   return (
@@ -102,8 +151,12 @@ export default function App() {
           completedTopics={completedTopics}
           completedChecks={completedChecks}
           quizBest={quizBest}
+          quizHistory={quizHistory}
+          bookmarks={bookmarks}
+          recentActivities={recentActivities}
           onSelectTopic={handleSelectTopic}
           onNavigate={handleNavigate}
+          onToggleBookmark={handleToggleBookmark}
         />
       )}
       {activePage === 'learn' && (
@@ -113,13 +166,18 @@ export default function App() {
           onSelectTopic={handleSelectTopic}
           completedTopics={completedTopics}
           onToggleComplete={handleToggleCompleteTopic}
+          bookmarks={bookmarks}
+          onToggleBookmark={handleToggleBookmark}
         />
       )}
       {activePage === 'preservation' && (
         <PreservationGuidePage
           completedChecks={completedChecks}
           onToggleCheck={handleToggleCheck}
-          onResetChecks={() => setCompletedChecks([])}
+          onResetChecks={() => {
+            setCompletedChecks([])
+            logActivity('guide', 'Reset the preservation checklist')
+          }}
         />
       )}
       {activePage === 'resources' && <ResourcesPage topics={TOPICS} />}

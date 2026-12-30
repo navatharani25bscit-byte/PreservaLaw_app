@@ -21,3 +21,6 @@
 
 ## 7. Responsive Navigation Bar & Sections
 - **Prompt:** Create a responsive navigation bar with Home,dashboard,learn,preservation guide,resources,quiz and sections. commit it
+
+## 8. Dashboard Enhancements
+- **Prompt:** Create a dashboard displaying learning progress,completed topics,bookmarks,quiz scores and recent activities. commit it

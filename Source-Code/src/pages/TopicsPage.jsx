@@ -4,7 +4,7 @@ import Button from '../components/Button'
 import Card from '../components/Card'
 import TopicCard from '../components/TopicCard'
 
-export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, completedTopics = [], onToggleComplete }) {
+export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, completedTopics = [], onToggleComplete, bookmarks = [], onToggleBookmark }) {
   const [query, setQuery] = useState('')
 
   const filtered = topics.filter((topic) => {
@@ -42,14 +42,23 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
       <div className="topics-layout">
         <div className="grid grid--1">
           {filtered.length === 0 && <p className="ref-muted">No topics match your search.</p>}
-          {filtered.map((topic) => (
-            <div
-              key={topic.id}
-              className={`topics-layout__item ${selected?.id === topic.id ? 'is-active' : ''}`}
-            >
-              <TopicCard topic={topic} onSelect={onSelectTopic} />
-            </div>
-          ))}
+          {filtered.map((topic) => {
+            const done = completedTopics.includes(topic.id)
+            return (
+              <div
+                key={topic.id}
+                className={`topics-layout__item ${selected?.id === topic.id ? 'is-active' : ''} ${done ? 'is-complete' : ''}`}
+              >
+                {done && <span className="topic-done-tag">Completed</span>}
+                <TopicCard
+                  topic={topic}
+                  onSelect={onSelectTopic}
+                  isBookmarked={bookmarks.includes(topic.id)}
+                  onToggleBookmark={onToggleBookmark}
+                />
+              </div>
+            )
+          })}
         </div>
 
         {selected && (
@@ -58,11 +67,18 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
               title={selected.title}
               subtitle={selected.category}
               footer={
-                onToggleComplete && (
-                  <Button variant={isCompleted ? 'secondary' : 'primary'} onClick={() => onToggleComplete(selected.id)}>
-                    {isCompleted ? '✓ Marked as completed' : 'Mark topic as completed'}
-                  </Button>
-                )
+                <div className="detail-footer">
+                  {onToggleBookmark && (
+                    <Button variant="secondary" onClick={() => onToggleBookmark(selected.id)}>
+                      {bookmarks.includes(selected.id) ? 'Remove bookmark' : 'Bookmark topic'}
+                    </Button>
+                  )}
+                  {onToggleComplete && (
+                    <Button variant={isCompleted ? 'secondary' : 'primary'} onClick={() => onToggleComplete(selected.id)}>
+                      {isCompleted ? '✓ Completed' : 'Mark topic as completed'}
+                    </Button>
+                  )}
+                </div>
               }
             >
               <div className="detail-block">

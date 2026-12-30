@@ -1178,3 +1178,237 @@ section[id] {
     padding: 2rem 1.5rem;
   }
 }
+
+.topic-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bookmark-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.bookmark-btn:hover {
+  color: var(--gold-600);
+  border-color: var(--gold-500);
+  background: var(--gold-100);
+}
+
+.bookmark-btn.is-active {
+  color: var(--gold-600);
+  border-color: rgba(198, 161, 91, 0.5);
+  background: var(--gold-100);
+}
+
+.dashboard-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.dashboard-panel {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 20px rgba(14, 32, 59, 0.04);
+}
+
+.dashboard-panel .section__heading {
+  margin-bottom: 1rem;
+}
+
+.dashboard-panel .section__heading h2 {
+  font-size: 1.7rem;
+}
+
+.topic-status-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.topic-status-list__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #eee8dc;
+}
+
+.topic-status-list__item:last-child {
+  border-bottom: none;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d8d2c8;
+  flex-shrink: 0;
+}
+
+.status-dot.is-done {
+  background: #3a8c5c;
+}
+
+.topic-status-list__name {
+  flex: 1;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  color: var(--navy-900);
+  cursor: pointer;
+}
+
+.topic-status-list__name:hover {
+  color: var(--gold-600);
+}
+
+.status-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #efeae1;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.status-pill.is-done {
+  background: #e9f4ec;
+  color: #246143;
+}
+
+.guide-summary {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.score-list,
+.activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.score-list__item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #eee8dc;
+}
+
+.score-list__item:last-child {
+  border-bottom: none;
+}
+
+.score-list__score {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  min-width: 56px;
+}
+
+.score-list__meta {
+  flex: 1;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.activity-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #eee8dc;
+}
+
+.activity-list__item:last-child {
+  border-bottom: none;
+}
+
+.activity-list__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--gold-100);
+  color: var(--gold-600);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.activity-list__label {
+  flex: 1;
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+
+.activity-list__time {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.detail-footer {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.topic-done-tag {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #246143;
+  background: #e9f4ec;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+@media (max-width: 980px) {
+  .dashboard-panels {
+    grid-template-columns: 1fr;
+  }
+}
