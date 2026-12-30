@@ -3,6 +3,7 @@ import Card from '../components/Card'
 import SectionHeading from '../components/SectionHeading'
 import { PRESERVATION_STAGES } from '../data/guide'
 import { PRESERVATION_PRINCIPLES } from '../data/preservationPrinciples'
+import { HASH_POINTS, HASH_EXAMPLE } from '../data/integrity'
 
 const ICONS = {
   search: (
@@ -63,6 +64,43 @@ export default function PreservationGuidePage({ completedChecks, onToggleCheck, 
           </article>
         ))}
       </div>
+
+      <div className="learn-divider">
+        <SectionHeading
+          eyebrow="Data integrity"
+          title="Hash values, file integrity, and reliable originals"
+          subtitle="Integrity proves digital evidence is unchanged. Reliable originals are the foundation of trustworthy proof."
+        />
+      </div>
+
+      <div className="integrity-grid">
+        {HASH_POINTS.map((point) => (
+          <Card key={point.title} title={point.title}>
+            <p>{point.text}</p>
+          </Card>
+        ))}
+      </div>
+
+      <Card title="Hash comparison example" subtitle="How a tiny change is detected">
+        <div className="hash-example">
+          <div className="hash-example__row">
+            <span className="hash-example__label">{HASH_EXAMPLE.original.label}</span>
+            <code className="hash-example__value">{HASH_EXAMPLE.original.hash}</code>
+            <span className="hash-example__status hash-example__status--neutral">Reference hash</span>
+          </div>
+          <div className="hash-example__row">
+            <span className="hash-example__label">{HASH_EXAMPLE.unchanged.label}</span>
+            <code className="hash-example__value">{HASH_EXAMPLE.unchanged.hash}</code>
+            <span className="hash-example__status hash-example__status--ok">{HASH_EXAMPLE.unchanged.status}</span>
+          </div>
+          <div className="hash-example__row">
+            <span className="hash-example__label">{HASH_EXAMPLE.changed.label}</span>
+            <code className="hash-example__value">{HASH_EXAMPLE.changed.hash}</code>
+            <span className="hash-example__status hash-example__status--bad">{HASH_EXAMPLE.changed.status}</span>
+          </div>
+        </div>
+        <p className="ref-muted coc-note">Use SHA-256 (or stronger) and record hashes in the chain-of-custody log at collection, transfer, and verification.</p>
+      </Card>
 
       <div className="learn-divider">
         <SectionHeading
