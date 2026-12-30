@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fbfff85] - 2026-12-30 20:24:31 IST
+
+- **Progression**: `9c9fd44` --> `b71f2ad` --> `fbfff85`
+- **Old Commit Hash**: `9c9fd44` (changelog commit: `b71f2ad`)
+- **New Commit Hash**: `fbfff85`
+- **Timestamp (IST)**: `2026-12-30 20:24:31 IST`
+- **Commit Message**: `docs(about): add professional About page with problem, solution, objectives, features and users`
+
+### Progression Summary
+Added a professional About page describing the PreservaLaw problem statement, solution, five objectives, and nine features.
+Documented five intended-user groups plus scope, source verification, and local-only privacy boundaries.
+Added About to navigation and global search with links into key sections of the app.
+Logged prompt #25 and verified the change with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__20-00-14.log) shows the user requesting a professional About page describing the PreservaLaw problem statement, solution, objectives, features, and intended users, followed by "commit_it" and "yes".
+These recorded inputs match the About page content, navigation, and search-index changes committed here.
+No unrelated files or secrets were recorded in this session.
+
+---
+
 ## [9c9fd44] - 2026-12-30 20:19:53 IST
 
 - **Progression**: `cf9fcd0` --> `062e2b8` --> `9c9fd44`
