@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [349dfc7] - 2026-12-30 15:47:07 IST
+
+- **Progression**: `25fc4ee` --> `206e0b9` --> `349dfc7`
+- **Old Commit Hash**: `25fc4ee` (changelog commit: `206e0b9`)
+- **New Commit Hash**: `349dfc7`
+- **Timestamp (IST)**: `2026-12-30 15:47:07 IST`
+- **Commit Message**: `feat(legal): add Indian digital evidence legal awareness page with verified references`
+
+### Progression Summary
+Added a Legal Awareness page explaining Indian digital evidence law with verified statutory and case references.
+Covered the BSA 2023, BNSS 2023, BNS 2023, IT Act 2000, DPDP Act 2023, and CERT-In Directions.
+Documented BSA Sections 2, 57, 61–63 and Schedule certificate requirements alongside Supreme Court rulings.
+Linked the page in navigation, logged prompt #17, and verified with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__15-00-00.log) shows the user requesting a legal awareness section explaining relevant Indian digital evidence laws with verified legal references.
+The log records "commit_it" and a "yes" confirmation in VS Code for the suggested commit.
+These recorded inputs match the legal awareness page, data, and navigation changes committed here.
+No unrelated source files or secrets were recorded in this session.
+
+---
+
 ## [25fc4ee] - 2026-12-30 15:27:38 IST
 
 - **Progression**: `e844520` --> `354dc5b` --> `25fc4ee`
