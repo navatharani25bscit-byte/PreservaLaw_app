@@ -45,11 +45,13 @@ export default function PreservationGuidePage({ completedChecks, onToggleCheck, 
         <p>Understand the core principles—identification, documentation, integrity, secure storage, and preservation—then follow the practical checklist.</p>
       </div>
 
-      <SectionHeading
-        eyebrow="Core principles"
-        title="How to preserve digital evidence properly"
-        subtitle="These principles protect authenticity, reliability, and admissibility from collection to courtroom."
-      />
+      <div id="core-principles">
+        <SectionHeading
+          eyebrow="Core principles"
+          title="How to preserve digital evidence properly"
+          subtitle="These principles protect authenticity, reliability, and admissibility from collection to courtroom."
+        />
+      </div>
       <div className="principle-grid">
         {PRESERVATION_PRINCIPLES.map((item) => (
           <article key={item.id} className="principle-card">
@@ -65,7 +67,7 @@ export default function PreservationGuidePage({ completedChecks, onToggleCheck, 
         ))}
       </div>
 
-      <div className="learn-divider">
+      <div className="learn-divider" id="data-integrity">
         <SectionHeading
           eyebrow="Data integrity"
           title="Hash values, file integrity, and reliable originals"
@@ -102,7 +104,7 @@ export default function PreservationGuidePage({ completedChecks, onToggleCheck, 
         <p className="ref-muted coc-note">Use SHA-256 (or stronger) and record hashes in the chain-of-custody log at collection, transfer, and verification.</p>
       </Card>
 
-      <div className="learn-divider">
+      <div className="learn-divider" id="preservation-checklist">
         <SectionHeading
           eyebrow="Action checklist"
           title="Step-by-step preservation workflow"

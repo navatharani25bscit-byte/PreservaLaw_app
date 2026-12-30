@@ -34,7 +34,7 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
         <p>Simple explanations of digital evidence preservation concepts, with topic-wise cards you can study at your own pace.</p>
       </div>
 
-      <section className="learn-concepts">
+      <section className="learn-concepts" id="core-concepts">
         <SectionHeading
           eyebrow="Start with the basics"
           title="Core concepts, explained simply"
@@ -47,7 +47,7 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
         </div>
       </section>
 
-      <section className="learn-divider" aria-labelledby="evidence-types-heading">
+      <section className="learn-divider" id="evidence-types" aria-labelledby="evidence-types-heading">
         <SectionHeading
           eyebrow="Evidence types"
           title="How to preserve common digital evidence"
@@ -61,7 +61,7 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
         </div>
       </section>
 
-      <section className="learn-divider" aria-labelledby="case-examples-heading">
+      <section className="learn-divider" id="case-examples" aria-labelledby="case-examples-heading">
         <SectionHeading
           eyebrow="Real-world-inspired examples"
           title="How preservation concepts apply in practice"
@@ -93,7 +93,7 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
         <p className="ref-muted coc-note">These are fictional educational examples, not legal advice or real cases.</p>
       </section>
 
-      <div className="learn-divider">
+      <div className="learn-divider" id="topic-explorer">
         <SectionHeading
           eyebrow="Topic-wise learning"
           title="Explore preservation topics"

@@ -93,7 +93,7 @@ export default function App() {
 
   const handleNavigateSection = (sectionId) => {
     const scrollToSection = () => {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
     if (activePage !== 'home') {
       setActivePage('home')
@@ -101,6 +101,21 @@ export default function App() {
     } else {
       scrollToSection()
     }
+  }
+
+  const handleSearchSelect = (result) => {
+    if (!result) return
+    if (result.topicId) {
+      setSelectedTopicId(result.topicId)
+    }
+    setActivePage(normalizePage(result.page || 'home'))
+    setTimeout(() => {
+      if (result.sectionId) {
+        document.getElementById(result.sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    }, 100)
   }
 
   const handleToggleCompleteTopic = (id) => {
@@ -140,6 +155,7 @@ export default function App() {
       activePage={activePage}
       onNavigate={handleNavigate}
       onNavigateSection={handleNavigateSection}
+      onSearchSelect={handleSearchSelect}
     >
       {activePage === 'home' && (
         <HomePage

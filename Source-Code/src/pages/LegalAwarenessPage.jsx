@@ -32,11 +32,13 @@ export default function LegalAwarenessPage() {
         </p>
       </div>
 
-      <SectionHeading
-        eyebrow="Current framework"
-        title="In force since 1 July 2024"
-        subtitle="Three principal Acts replaced the older colonial-era codes and now govern digital evidence in India."
-      />
+      <div id="legal-framework">
+        <SectionHeading
+          eyebrow="Current framework"
+          title="In force since 1 July 2024"
+          subtitle="Three principal Acts replaced the older colonial-era codes and now govern digital evidence in India."
+        />
+      </div>
       <div className="grid grid--3">
         {LEGAL_FRAMEWORK.map((item) => (
           <Card key={item.act} title={item.act} subtitle={`${item.role} · replaces ${item.replaces}`}>
@@ -45,7 +47,7 @@ export default function LegalAwarenessPage() {
         ))}
       </div>
 
-      <div className="learn-divider">
+      <div className="learn-divider" id="legal-bsa">
         <SectionHeading
           eyebrow="Bharatiya Sakshya Adhiniyam, 2023"
           title="How electronic records are proved"
@@ -75,7 +77,7 @@ export default function LegalAwarenessPage() {
         </div>
       </Card>
 
-      <div className="learn-divider">
+      <div className="learn-divider" id="legal-related">
         <SectionHeading
           eyebrow="Supporting law & rules"
           title="Related Indian legal provisions"
@@ -90,7 +92,7 @@ export default function LegalAwarenessPage() {
         ))}
       </div>
 
-      <div className="learn-divider">
+      <div className="learn-divider" id="legal-judgments">
         <SectionHeading
           eyebrow="Supreme Court of India"
           title="Landmark decisions"
@@ -105,7 +107,7 @@ export default function LegalAwarenessPage() {
         ))}
       </div>
 
-      <div className="learn-divider">
+      <div className="learn-divider" id="legal-transition">
         <SectionHeading
           eyebrow="Transition from old law"
           title="Pre-1 July 2024 proceedings"
@@ -131,7 +133,7 @@ export default function LegalAwarenessPage() {
         </ul>
       </Card>
 
-      <div className="learn-divider">
+      <div className="learn-divider" id="legal-sources">
         <SectionHeading
           eyebrow="Verification"
           title="Official sources checked"

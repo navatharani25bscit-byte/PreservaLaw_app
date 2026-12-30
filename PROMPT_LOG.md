@@ -51,3 +51,6 @@
 
 ## 17. Legal Awareness Section
 - **Prompt:** Create a legal awareness section explaining relevant Indian digital evidence laws with verifies legal references. commit it
+
+## 18. Global Search Bar
+- **Prompt:** Add a working search bar to find topics,definitions,guides and legal references across the application.

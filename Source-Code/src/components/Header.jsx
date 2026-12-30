@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from './Button'
+import SearchBar from './SearchBar'
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -20,7 +21,7 @@ const SECTION_LINKS = [
   { id: 'get-started', label: 'Get Started' },
 ]
 
-export default function Header({ activePage, onNavigate, onNavigateSection }) {
+export default function Header({ activePage, onNavigate, onNavigateSection, onSearchSelect }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [sectionsOpen, setSectionsOpen] = useState(false)
   const dropdownRef = useRef(null)
@@ -69,6 +70,9 @@ export default function Header({ activePage, onNavigate, onNavigateSection }) {
           </button>
 
           <div className="site-header__actions">
+            <div className="site-header__search">
+              <SearchBar onSelectResult={onSearchSelect} />
+            </div>
             <Button className="nav-cta" onClick={() => handleNavigate('learn')}>Get Started</Button>
             <button
               type="button"

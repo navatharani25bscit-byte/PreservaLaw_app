@@ -28,7 +28,7 @@ export default function ChainOfCustodyPage() {
         <p>How to track digital evidence from collection to courtroom so it remains trusted and defensible.</p>
       </div>
 
-      <div className="coc-layout">
+      <div className="coc-layout" id="coc-meaning">
         <Card title="What is chain of custody?" subtitle="Meaning">
           <p>
             Chain of custody is the chronological record of who collected, handled, transferred,
@@ -66,7 +66,7 @@ export default function ChainOfCustodyPage() {
         </ul>
       </Card>
 
-      <div className="learn-divider">
+      <div className="learn-divider" id="coc-documentation">
         <SectionHeading
           eyebrow="Evidence documentation"
           title="Sample documentation records"
@@ -95,7 +95,7 @@ export default function ChainOfCustodyPage() {
         </div>
       </Card>
 
-      <div className="doc-record-grid">
+      <div className="doc-record-grid" id="coc-sample-records">
         {SAMPLE_RECORDS.map((record) => (
           <Card key={record.id} title={record.id} subtitle="Sample evidence record">
             <dl className="coc-details">
@@ -111,7 +111,7 @@ export default function ChainOfCustodyPage() {
         ))}
       </div>
 
-      <div className="learn-divider">
+      <div className="learn-divider" id="coc-transfer-example">
         <SectionHeading
           eyebrow="Fictional example"
           title="Sample custody record (for learning only)"

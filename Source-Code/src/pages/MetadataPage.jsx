@@ -32,11 +32,13 @@ export default function MetadataPage() {
         </Card>
       </div>
 
-      <SectionHeading
-        eyebrow="File properties"
-        title="Common metadata fields"
-        subtitle="Key properties to understand and preserve during evidence handling."
-      />
+      <div id="metadata-fields">
+        <SectionHeading
+          eyebrow="File properties"
+          title="Common metadata fields"
+          subtitle="What you see in file properties and why each field matters."
+        />
+      </div>
       <Card>
         <div className="coc-table-wrap">
           <table className="coc-table">
