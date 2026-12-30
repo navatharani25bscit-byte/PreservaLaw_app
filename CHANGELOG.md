@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [437d7a1] - 2026-12-30 20:10:21 IST
+
+- **Progression**: `e4fa9a0` --> `8cfe907` --> `437d7a1`
+- **Old Commit Hash**: `e4fa9a0` (changelog commit: `8cfe907`)
+- **New Commit Hash**: `437d7a1`
+- **Timestamp (IST)**: `2026-12-30 20:10:21 IST`
+- **Commit Message**: `feat(progress): track completed lessons, quiz history and recently viewed topics in localStorage`
+
+### Progression Summary
+Added a Progress page tracking completed lessons, quiz history, and recently viewed topics with localStorage.
+Introduced completion check buttons on lessons, definitions, examples, principles, integrity cards, legal references, and glossary terms.
+Added quiz statistics (attempts, average, pass rate, best/latest) and a clearable recently viewed history; migrated legacy topic completions.
+Logged prompt #22 and verified the change with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__20-00-14.log) shows the user requesting learning progress tracking for completed lessons, quiz history, and recently viewed topics using localStorage, followed by "commit_it" and "yes".
+These recorded inputs match the Progress page, completion buttons, and localStorage tracking changes committed here.
+No unrelated files or secrets were recorded in this session.
+
+---
+
 ## [e4fa9a0] - 2026-12-30 20:00:22 IST
 
 - **Progression**: `6153652` --> `f2f1ffc` --> `e4fa9a0`
