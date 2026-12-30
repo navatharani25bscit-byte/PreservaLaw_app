@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e844520] - 2026-12-30 15:08:19 IST
+
+- **Progression**: `17a8f21` --> `c4c1f23` --> `e844520`
+- **Old Commit Hash**: `17a8f21` (changelog commit: `c4c1f23`)
+- **New Commit Hash**: `e844520`
+- **Timestamp (IST)**: `2026-12-30 15:08:19 IST`
+- **Commit Message**: `feat(coc): add evidence documentation section with sample records`
+
+### Progression Summary
+Added an evidence documentation section to the Chain of Custody page with a field reference table.
+Included three fictional sample records showing clear descriptions, dates/times, and identification details.
+Each sample record captures source, collector, hash value, storage/seal, and handling notes.
+Logged prompt #15 and verified the update with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__15-00-00.log) shows the user requesting an evidence documentation section with sample records, descriptions, dates, and identification details.
+The log records "commit_it" and a "yes" confirmation in VS Code for the suggested commit.
+These recorded inputs match the documentation section and data added in this commit.
+No unrelated files or secrets were recorded in this session.
+
+---
+
 ## [17a8f21] - 2026-12-30 15:04:40 IST
 
 - **Progression**: `e7be4ed` --> `626ca17` --> `17a8f21`
