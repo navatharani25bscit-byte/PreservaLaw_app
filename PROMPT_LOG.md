@@ -33,3 +33,6 @@
 
 ## 11. Digital Evidence Preservation Guide
 - **Prompt:** Create a digital evidence preservation guide explaining identification, documentation,intergrity,secure storage and preservation principles. commit it
+
+## 12. Chain of Custody Page
+- **Prompt:** Add a chain of custody page explaining its meaning,importance,documentatio and fictional example. commit it
