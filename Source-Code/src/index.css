@@ -1776,3 +1776,65 @@ section[id] {
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
 }
+
+.case-example-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.case-example-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 20px rgba(14, 32, 59, 0.04);
+}
+
+.case-example-card__title {
+  font-size: 1.45rem;
+  margin: 0 0 0.9rem;
+}
+
+.case-example-card__label {
+  margin: 0 0 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.case-example-card__text {
+  margin: 0 0 1rem;
+  color: #2c394d;
+  font-size: 0.93rem;
+}
+
+.case-example-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.case-example-card__list {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  color: #2c394d;
+  font-size: 0.92rem;
+}
+
+.case-example-card__list li {
+  margin-bottom: 0.4rem;
+}
+
+.case-example-card__lesson {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  background: var(--gold-100);
+  border-left: 4px solid var(--gold-500);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.9rem;
+  color: var(--navy-800);
+}

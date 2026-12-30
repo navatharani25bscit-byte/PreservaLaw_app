@@ -8,6 +8,7 @@ import EvidenceTypeCard from '../components/EvidenceTypeCard'
 import SectionHeading from '../components/SectionHeading'
 import { CONCEPTS } from '../data/concepts'
 import { EVIDENCE_TYPES } from '../data/evidenceTypes'
+import { CASE_EXAMPLES } from '../data/caseExamples'
 
 export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, completedTopics = [], onToggleComplete, bookmarks = [], onToggleBookmark }) {
   const [query, setQuery] = useState('')
@@ -58,6 +59,38 @@ export default function TopicsPage({ topics, selectedTopicId, onSelectTopic, com
             <EvidenceTypeCard key={item.id} item={item} />
           ))}
         </div>
+      </section>
+
+      <section className="learn-divider" aria-labelledby="case-examples-heading">
+        <SectionHeading
+          eyebrow="Real-world-inspired examples"
+          title="How preservation concepts apply in practice"
+          subtitle="Fictional scenarios based on common situations—showing what to do and why it matters."
+        />
+        <div id="case-examples-heading" className="sr-only">Fictional case examples</div>
+        <div className="case-example-grid">
+          {CASE_EXAMPLES.map((item) => (
+            <article key={item.id} className="case-example-card">
+              <h3 className="case-example-card__title">{item.title}</h3>
+              <p className="case-example-card__label">Situation</p>
+              <p className="case-example-card__text">{item.situation}</p>
+              <p className="case-example-card__label">Concepts applied</p>
+              <div className="case-example-card__tags">
+                {item.applies.map((tag) => (
+                  <Badge key={tag} variant="accent">{tag}</Badge>
+                ))}
+              </div>
+              <p className="case-example-card__label">What good preservation looks like</p>
+              <ul className="case-example-card__list">
+                {item.actions.map((action) => (
+                  <li key={action}>{action}</li>
+                ))}
+              </ul>
+              <p className="case-example-card__lesson"><strong>Lesson:</strong> {item.lesson}</p>
+            </article>
+          ))}
+        </div>
+        <p className="ref-muted coc-note">These are fictional educational examples, not legal advice or real cases.</p>
       </section>
 
       <div className="learn-divider">
