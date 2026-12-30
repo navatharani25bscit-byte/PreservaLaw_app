@@ -30,3 +30,6 @@
 
 ## 10. Evidence Type Education Sections
 - **Prompt:** Add education sections explaining emails,messages,photographs,videos,documentations and social media evidence. commit it
+
+## 11. Digital Evidence Preservation Guide
+- **Prompt:** Create a digital evidence preservation guide explaining identification, documentation,intergrity,secure storage and preservation principles. commit it

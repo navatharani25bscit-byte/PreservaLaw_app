@@ -1,6 +1,36 @@
 import Button from '../components/Button'
 import Card from '../components/Card'
+import SectionHeading from '../components/SectionHeading'
 import { PRESERVATION_STAGES } from '../data/guide'
+import { PRESERVATION_PRINCIPLES } from '../data/preservationPrinciples'
+
+const ICONS = {
+  search: (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+    </svg>
+  ),
+  doc: (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h6" />
+    </svg>
+  ),
+  shield: (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 2l7 3v5c0 5.25-3.5 8.5-7 10-3.5-1.5-7-4.75-7-10V5z" /><path d="M9 12l2 2 4-5" />
+    </svg>
+  ),
+  lock: (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 118 0v4" />
+    </svg>
+  ),
+  scale: (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3v18M5 7l7-2 7 2M5 7l-2 5c0 1.7 1.3 3 3 3s3-1.3 3-3L7 7M19 7l2 5c0 1.7-1.3 3-3 3s-3-1.3-3-3l2-5M8 21h8" />
+    </svg>
+  ),
+}
 
 export default function PreservationGuidePage({ completedChecks, onToggleCheck, onResetChecks }) {
   const total = PRESERVATION_STAGES.reduce((sum, s) => sum + s.items.length, 0)
@@ -9,9 +39,37 @@ export default function PreservationGuidePage({ completedChecks, onToggleCheck, 
   return (
     <div className="page container section">
       <div className="section__heading">
-        <span className="section__eyebrow">Step-by-step procedure</span>
+        <span className="section__eyebrow">Digital evidence preservation guide</span>
         <h1>Preservation Guide</h1>
-        <p>A practical checklist covering legal holds, forensic acquisition, and integrity verification.</p>
+        <p>Understand the core principles—identification, documentation, integrity, secure storage, and preservation—then follow the practical checklist.</p>
+      </div>
+
+      <SectionHeading
+        eyebrow="Core principles"
+        title="How to preserve digital evidence properly"
+        subtitle="These principles protect authenticity, reliability, and admissibility from collection to courtroom."
+      />
+      <div className="principle-grid">
+        {PRESERVATION_PRINCIPLES.map((item) => (
+          <article key={item.id} className="principle-card">
+            <div className="principle-card__icon">{ICONS[item.icon] || ICONS.doc}</div>
+            <h3 className="principle-card__title">{item.title}</h3>
+            <p className="principle-card__summary">{item.summary}</p>
+            <ul className="principle-card__points">
+              {item.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div className="learn-divider">
+        <SectionHeading
+          eyebrow="Action checklist"
+          title="Step-by-step preservation workflow"
+          subtitle="Use this checklist to apply the principles during real preservation work."
+        />
       </div>
 
       <Card title={`Checklist progress: ${pct}%`} subtitle={`${completedChecks.length} of ${total} steps checked`}>
