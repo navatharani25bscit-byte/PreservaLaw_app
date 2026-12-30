@@ -78,3 +78,6 @@
 
 ## 26. Responsive Design and Visual Polish
 - **Prompt:** Make the complete application responsive and improve page layouts,animations,icons,spacing and visual consistency across all devices. commit it
+
+## 27. Minimal README Metadata
+- **Prompt:** edit the readme file in that repository with app id,app name, five discriptions,technical uses and end users.that should be minimal
