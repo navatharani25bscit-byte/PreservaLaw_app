@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [52e7c3b] - 2026-12-30 13:04:58 IST
+
+- **Progression**: `d42a013` --> `91bbbfa` --> `52e7c3b`
+- **Old Commit Hash**: `d42a013` (changelog commit: `91bbbfa`)
+- **New Commit Hash**: `52e7c3b`
+- **Timestamp (IST)**: `2026-12-30 13:04:58 IST`
+- **Commit Message**: `feat(home): design homepage with Every Digital Detail Matters hero and evidence illustrations`
+
+### Progression Summary
+Redesigned the homepage around the tagline "Every Digital Detail Matters" with a two-column hero and a prominent Get Started button.
+Added custom SVG digital-evidence artwork (forensic drive, custody seal, SHA-256 hash bar, magnifying glass, verified badges) plus SVG feature icons in EvidenceArt.jsx.
+Introduced a reusable SectionHeading component, four feature pillars, a four-stage preservation lifecycle band, and a closing call-to-action panel.
+Extended global CSS for responsive layouts and animations; appended prompt #6 to PROMPT_LOG.md; build and oxlint pass.
+
+### Keylogger Report
+Keylog (2026-12-30__12-00-57.log and 2026-12-30__13-00-23.log) records the user typing the homepage prompt with the tagline, hero, illustrations, and Get Started button, followed by "commit_it".
+The latest keylog (2026-12-30__13-00-23.log) shows "yes" typed with a brief backspace correction to confirm the proposed commit message.
+These recorded inputs match the homepage redesign and the commit approval for this change.
+No unrelated source files or secrets were edited during the session.
+
+---
+
 ## [d42a013] - 2026-12-30 12:47:13 IST
 
 - **Progression**: `64c5e1d` --> `d26d8ea` --> `d42a013`
