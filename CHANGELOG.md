@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4eaf031] - 2026-12-30 21:55:51 IST
+
+- **Progression**: `0fd3eee` --> `f5d11e7` --> `4eaf031`
+- **Old Commit Hash**: `0fd3eee` (changelog commit: `f5d11e7`)
+- **New Commit Hash**: `4eaf031`
+- **Timestamp (IST)**: `2026-12-30 21:55:51 IST`
+- **Commit Message**: `docs(readme): add app id, descriptions, technical uses and end users`
+
+### Progression Summary
+Rewrote the root README.md into a minimal reference covering App ID, App Name, five short descriptions, technical uses, and end users.
+Used the package identifier `preservalaw` from package.json as the App ID and kept the concise run instructions.
+Logged prompt #27 in PROMPT_LOG.md and verified with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__21-51-44.log) shows the user asking to edit the repository README with app id, app name, five descriptions, technical uses, and end users, keeping it minimal, followed by "yes".
+These recorded inputs match the minimal README update committed here.
+No unrelated files or secrets were recorded in this session.
+
+---
+
 ## [0fd3eee] - 2026-12-30 20:34:36 IST
 
 - **Progression**: `fbfff85` --> `b0ed17a` --> `0fd3eee`
