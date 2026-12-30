@@ -12,3 +12,6 @@
 
 ## 4. Project Scaffold
 - **Prompt:** Create a React 19 and Vite application named PreservaLaw - Digital Evidence Preservation Guide with a clean project structure and reusable components. commit it
+
+## 5. Premium Legal-Tech Theme
+- **Prompt:** Apply a premium legal-tech theme using premium colours with modern typography and elegant styling. commit this

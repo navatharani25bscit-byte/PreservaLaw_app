@@ -1,4 +1,3 @@
-import Badge from '../components/Badge'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import TopicCard from '../components/TopicCard'
@@ -8,7 +7,7 @@ export default function HomePage({ topics, onSelectTopic, onNavigate }) {
     <div className="page">
       <section className="hero">
         <div className="container hero__inner">
-          <Badge variant="accent">Digital Evidence Preservation Guide</Badge>
+          <span className="eyebrow">Digital Evidence Preservation Guide</span>
           <h1 className="hero__title">Legal concepts, made clear and practical.</h1>
           <p className="hero__lead">
             PreservaLaw breaks down complex digital preservation law into concise explanations,
