@@ -2491,3 +2491,113 @@ section[id] {
     box-shadow: none;
   }
 }
+.profile-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: var(--navy-900);
+  color: var(--gold-500);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 2px solid rgba(198, 161, 91, 0.5);
+}
+
+.profile-hero__info {
+  flex: 1 1 260px;
+}
+
+.profile-hero h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.5rem;
+  color: var(--navy-900);
+}
+
+.profile-hero__email {
+  margin: 0 0 0.55rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.profile-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.profile-hero__goal {
+  margin: 0.6rem 0 0;
+  font-size: 0.92rem;
+  color: #2c394d;
+}
+
+.profile-edit-actions {
+  padding-top: 0.5rem;
+  border-top: 1px solid #eee8dc;
+}
+
+.profile-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.profile-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.profile-form__wide {
+  grid-column: 1 / -1;
+}
+
+.profile-form input {
+  padding: 0.68rem 0.9rem;
+  border: 1px solid #cfd8e3;
+  border-radius: 10px;
+  background: #fbfaf7;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  text-transform: none;
+  letter-spacing: 0;
+  min-height: 42px;
+}
+
+.profile-form input:focus {
+  outline: 2px solid rgba(201, 162, 74, 0.35);
+  border-color: var(--gold-500);
+  background: #fff;
+}
+
+.profile-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.profile-note {
+  margin-top: 2rem;
+}

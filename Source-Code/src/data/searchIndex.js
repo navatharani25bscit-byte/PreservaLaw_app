@@ -328,6 +328,16 @@ GLOSSARY_TERMS.forEach((item) =>
 )
 
 add({
+  id: 'profile',
+  title: 'User profile',
+  type: 'Guide',
+  category: 'Learning tools',
+  text: 'Local learner profile with user details, learning history, bookmarks, and quiz performance.',
+  page: 'profile',
+  sectionId: 'profile-top',
+})
+
+add({
   id: 'quick-reference',
   title: 'Quick reference library',
   type: 'Guide',

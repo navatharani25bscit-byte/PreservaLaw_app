@@ -69,3 +69,6 @@
 
 ## 23. Quick Reference Library
 - **Prompt:** Create a quick reference library with important definitions,preservation principles and concise topic summaries. commit it
+
+## 24. User Profile Page
+- **Prompt:** Create a user profile page displaying user details,learning history,bookmarks and quiz performance. commit it

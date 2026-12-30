@@ -13,6 +13,7 @@ import GlossaryPage from './pages/GlossaryPage'
 import SavedPage from './pages/SavedPage'
 import ProgressPage from './pages/ProgressPage'
 import QuickReferencePage from './pages/QuickReferencePage'
+import ProfilePage from './pages/ProfilePage'
 import { TOPICS } from './data/topics'
 import { SEARCH_INDEX, LESSON_BY_ID } from './data/searchIndex'
 import { loadFromStorage, saveToStorage } from './utils/storage'
@@ -26,6 +27,24 @@ const STORAGE_KEYS = {
   quizHistory: 'preservalaw:quizHistory',
   recentlyViewed: 'preservalaw:recentlyViewed',
   recentActivities: 'preservalaw:recentActivities',
+  profile: 'preservalaw:profile',
+}
+
+const DEFAULT_PROFILE = {
+  name: 'PreservaLaw Learner',
+  email: '',
+  role: 'Digital Evidence Learner',
+  organization: '',
+  goal: 'Learn responsible digital evidence preservation',
+}
+
+function loadProfile() {
+  const saved = loadFromStorage(STORAGE_KEYS.profile, null)
+  return {
+    ...DEFAULT_PROFILE,
+    joinedAt: new Date().toISOString(),
+    ...(saved && typeof saved === 'object' ? saved : {}),
+  }
 }
 
 function normalizePage(page) {
@@ -71,6 +90,7 @@ export default function App() {
   const [recentActivities, setRecentActivities] = useState(() =>
     loadFromStorage(STORAGE_KEYS.recentActivities, []),
   )
+  const [profile, setProfile] = useState(loadProfile)
 
   useEffect(() => {
     saveToStorage(STORAGE_KEYS.completedLessons, completedLessons)
@@ -99,6 +119,10 @@ export default function App() {
   useEffect(() => {
     saveToStorage(STORAGE_KEYS.recentActivities, recentActivities)
   }, [recentActivities])
+
+  useEffect(() => {
+    saveToStorage(STORAGE_KEYS.profile, profile)
+  }, [profile])
 
   const logActivity = (type, label) => {
     setRecentActivities((prev) => [makeActivity(type, label), ...prev].slice(0, 12))
@@ -179,6 +203,11 @@ export default function App() {
       isBookmarked ? prev.filter((item) => item !== id) : [...prev, id],
     )
     logActivity('bookmark', isBookmarked ? `Removed bookmark: ${title}` : `Bookmarked: ${title}`)
+  }
+
+  const handleSaveProfile = (details) => {
+    setProfile((prev) => ({ ...prev, ...details }))
+    logActivity('profile', 'Updated profile details')
   }
 
   const handleToggleCheck = (id) => {
@@ -281,6 +310,22 @@ export default function App() {
       {activePage === 'legal-awareness' && <LegalAwarenessPage {...sharedLessonProps} />}
       {activePage === 'glossary' && <GlossaryPage {...sharedLessonProps} />}
       {activePage === 'quick-reference' && <QuickReferencePage onOpen={handleSearchSelect} />}
+      {activePage === 'profile' && (
+        <ProfilePage
+          profile={profile}
+          onSaveProfile={handleSaveProfile}
+          completedLessons={completedLessons}
+          completedChecks={completedChecks}
+          quizBest={quizBest}
+          quizHistory={quizHistory}
+          bookmarks={bookmarks}
+          recentlyViewed={recentlyViewed}
+          recentActivities={recentActivities}
+          onOpen={handleSearchSelect}
+          onToggleBookmark={handleToggleBookmark}
+          onNavigate={handleNavigate}
+        />
+      )}
       {activePage === 'saved' && (
         <SavedPage
           bookmarks={bookmarks}
