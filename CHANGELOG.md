@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [44ce44e] - 2026-12-30 14:19:16 IST
+
+- **Progression**: `5810f2d` --> `0372a31` --> `44ce44e`
+- **Old Commit Hash**: `5810f2d` (changelog commit: `0372a31`)
+- **New Commit Hash**: `44ce44e`
+- **Timestamp (IST)**: `2026-12-30 14:19:16 IST`
+- **Commit Message**: `feat(learn): add learning centre with core concepts and topic-wise cards`
+
+### Progression Summary
+Added a Learning Centre section to the Learn page with simple, plain-language explanations of core digital evidence concepts.
+Created six educational concept cards covering digital evidence, authenticity, integrity, chain of custody, legal holds, and admissibility.
+Kept topic-wise learning cards below with search, bookmark, and completion controls for deeper study.
+Logged prompt #9 and verified the update with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__14-01-08.log) shows the user requesting a learning centre with simple explanations and topic-wise educational cards, followed by "commit_it".
+The log records a "yes" confirmation in VS Code for the commit action.
+These keystrokes match the Learn-page concept additions and the committed files.
+No unrelated files or secrets were recorded in this session.
+
+---
+
 ## [5810f2d] - 2026-12-30 14:08:19 IST
 
 - **Progression**: `797647d` --> `521ecb7` --> `5810f2d`
