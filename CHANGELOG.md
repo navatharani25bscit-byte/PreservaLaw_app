@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0fd3eee] - 2026-12-30 20:34:36 IST
+
+- **Progression**: `fbfff85` --> `b0ed17a` --> `0fd3eee`
+- **Old Commit Hash**: `fbfff85` (changelog commit: `b0ed17a`)
+- **New Commit Hash**: `0fd3eee`
+- **Timestamp (IST)**: `2026-12-30 20:34:36 IST`
+- **Commit Message**: `style(ui): make app responsive and unify layouts, animations, and icons`
+
+### Progression Summary
+Added a responsive design-system layer with fluid typography, flexible grids, safe-area paddings, and small-screen breakpoints across all pages.
+Introduced a shared Icon component to unify bookmark, completion, search, close, copy, and print controls with consistent touch targets.
+Added subtle page and hover animations, consistent focus rings, reduced-motion support, and overflow/table-scroll protections.
+Logged prompt #26 and verified the change with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__20-00-14.log) shows the user requesting to make the complete application responsive and improve page layouts, animations, icons, spacing, and visual consistency across all devices, followed by "commit_it".
+The recorded request matches this responsive CSS layer and shared Icon component covering navigation, cards, tables, buttons, and pages.
+No unrelated files or secrets were recorded in this session.
+
+---
+
 ## [fbfff85] - 2026-12-30 20:24:31 IST
 
 - **Progression**: `9c9fd44` --> `b71f2ad` --> `fbfff85`
