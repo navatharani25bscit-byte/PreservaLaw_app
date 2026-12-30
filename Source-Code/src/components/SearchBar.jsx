@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Badge from './Badge'
+import Icon from './Icon'
 import { searchContent } from '../data/searchIndex'
 
 export default function SearchBar({ onSelectResult }) {
@@ -52,21 +53,7 @@ export default function SearchBar({ onSelectResult }) {
   return (
     <div className="global-search" ref={containerRef}>
       <div className="global-search__field">
-        <svg
-          className="global-search__icon"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="7" />
-          <path d="M20 20l-3.5-3.5" />
-        </svg>
+        <Icon name="search" className="global-search__icon" size={18} />
         <input
           type="search"
           value={query}
@@ -93,8 +80,8 @@ export default function SearchBar({ onSelectResult }) {
               setOpen(false)
             }}
           >
-            ×
-          </button>
+              <Icon name="close" size={16} />
+            </button>
         )}
       </div>
 
@@ -110,8 +97,8 @@ export default function SearchBar({ onSelectResult }) {
                 key={result.id}
                 type="button"
                 role="option"
-                aria-selected={index === activeIndex}
-                className={`global-search__item ${index === activeIndex ? 'is-active' : ''}`}
+                 aria-selected={index === safeActiveIndex}
+                 className={`global-search__item ${index === safeActiveIndex ? 'is-active' : ''}`}
                 onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => choose(result)}
               >

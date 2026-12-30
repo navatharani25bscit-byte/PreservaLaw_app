@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import Badge from '../components/Badge'
 import BookmarkButton from '../components/BookmarkButton'
+import Icon from '../components/Icon'
 import LessonCompleteButton from '../components/LessonCompleteButton'
 import Card from '../components/Card'
 import { GLOSSARY_TERMS } from '../data/glossary'
@@ -64,7 +65,7 @@ export default function GlossaryPage({ bookmarks = [], onToggleBookmark, complet
             />
             {query && (
               <button type="button" className="global-search__clear" aria-label="Clear glossary search" onClick={() => setQuery('')}>
-                ×
+                <Icon name="close" size={16} />
               </button>
             )}
           </div>

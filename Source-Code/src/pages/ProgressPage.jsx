@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import Badge from '../components/Badge'
 import Button from '../components/Button'
 import Card from '../components/Card'
+import Icon from '../components/Icon'
 import { COMPLETABLE_LESSONS, LESSON_BY_ID } from '../data/searchIndex'
 import { PRESERVATION_STAGES } from '../data/guide'
 import { formatRelativeTime } from '../utils/time'
@@ -170,7 +171,7 @@ export default function ProgressPage({
                 />
                 {query && (
                   <button type="button" className="global-search__clear" aria-label="Clear completed lessons search" onClick={() => setQuery('')}>
-                    ×
+                    <Icon name="close" size={16} />
                   </button>
                 )}
               </div>

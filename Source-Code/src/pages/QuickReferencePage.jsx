@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import Badge from '../components/Badge'
 import Button from '../components/Button'
 import Card from '../components/Card'
+import Icon from '../components/Icon'
 import { QUICK_REFERENCE_ITEMS, QUICK_REFERENCE_KINDS } from '../data/quickReference'
 
 export default function QuickReferencePage({ onOpen }) {
@@ -70,7 +71,7 @@ export default function QuickReferencePage({ onOpen }) {
             />
             {query && (
               <button type="button" className="global-search__clear" aria-label="Clear quick reference search" onClick={() => setQuery('')}>
-                ×
+                <Icon name="close" size={16} />
               </button>
             )}
           </div>
@@ -90,9 +91,13 @@ export default function QuickReferencePage({ onOpen }) {
           </p>
           <div className="quick-ref__buttons">
             <Button variant="secondary" onClick={copySummary}>
-              {copied ? '✓ Copied' : 'Copy full reference'}
+              <Icon name={copied ? 'check' : 'copy'} size={16} style={{ marginRight: '0.45rem', verticalAlign: '-2px' }} />
+              {copied ? 'Copied' : 'Copy full reference'}
             </Button>
-            <Button variant="secondary" onClick={() => window.print()}>Print / Save PDF</Button>
+            <Button variant="secondary" onClick={() => window.print()}>
+              <Icon name="print" size={16} style={{ marginRight: '0.45rem', verticalAlign: '-2px' }} />
+              Print / Save PDF
+            </Button>
           </div>
         </div>
       </Card>

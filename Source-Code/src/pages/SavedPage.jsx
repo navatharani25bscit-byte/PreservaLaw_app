@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import Badge from '../components/Badge'
 import Button from '../components/Button'
 import Card from '../components/Card'
+import Icon from '../components/Icon'
 import { SEARCH_INDEX } from '../data/searchIndex'
 
 const TYPES = ['Topic', 'Definition', 'Guide', 'Example', 'Legal reference', 'Standard']
@@ -62,7 +63,7 @@ export default function SavedPage({ bookmarks = [], onOpen, onToggleBookmark, on
               />
               {query && (
                 <button type="button" className="global-search__clear" aria-label="Clear saved search" onClick={() => setQuery('')}>
-                  ×
+                  <Icon name="close" size={16} />
                 </button>
               )}
             </div>
