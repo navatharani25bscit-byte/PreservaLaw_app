@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7641c99] - 2026-12-30 14:43:27 IST
+
+- **Progression**: `3149846` --> `a044e37` --> `7641c99`
+- **Old Commit Hash**: `3149846` (changelog commit: `a044e37`)
+- **New Commit Hash**: `7641c99`
+- **Timestamp (IST)**: `2026-12-30 14:43:27 IST`
+- **Commit Message**: `feat(guide): add preservation principles for identification, integrity, and secure storage`
+
+### Progression Summary
+Expanded the Preservation Guide with a core-principles section before the action checklist.
+Added cards explaining identification, documentation, integrity, secure storage, and preservation principles with practical guidance.
+Kept the existing step-by-step checklist so users can read principles then apply them.
+Logged prompt #11 and verified with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__14-01-08.log) shows the user requesting a digital evidence preservation guide covering identification, documentation, integrity, secure storage, and preservation principles.
+The log records "commit_it" and a "yes" confirmation in VS Code for the commit action.
+These recorded inputs align with the Preservation Guide updates and the committed files.
+No unrelated files or secrets were recorded in this session.
+
+---
+
 ## [3149846] - 2026-12-30 14:30:45 IST
 
 - **Progression**: `44ce44e` --> `14c2a61` --> `3149846`
