@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3149846] - 2026-12-30 14:30:45 IST
+
+- **Progression**: `44ce44e` --> `14c2a61` --> `3149846`
+- **Old Commit Hash**: `44ce44e` (changelog commit: `14c2a61`)
+- **New Commit Hash**: `3149846`
+- **Timestamp (IST)**: `2026-12-30 14:30:45 IST`
+- **Commit Message**: `feat(learn): add evidence-type education sections for common digital formats`
+
+### Progression Summary
+Added a new Learn-page section explaining how to preserve common digital evidence types.
+Created educational cards for emails, messages, photographs, videos, documents, and social media evidence.
+Each card includes a plain summary and practical preservation points (metadata, hashing, context, and defensible capture).
+Logged prompt #10 and confirmed the change with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__14-01-08.log) shows the user requesting education sections for emails, messages, photographs, videos, documents, and social media evidence, followed by "commit_it".
+The log records a "yes" confirmation in VS Code for the suggested commit.
+These recorded inputs match the evidence-type section additions and the committed files.
+No unrelated files or secrets were recorded in this session.
+
+---
+
 ## [44ce44e] - 2026-12-30 14:19:16 IST
 
 - **Progression**: `5810f2d` --> `0372a31` --> `44ce44e`
