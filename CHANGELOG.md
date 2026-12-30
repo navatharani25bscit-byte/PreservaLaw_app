@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [17a8f21] - 2026-12-30 15:04:40 IST
+
+- **Progression**: `e7be4ed` --> `626ca17` --> `17a8f21`
+- **Old Commit Hash**: `e7be4ed` (changelog commit: `626ca17`)
+- **New Commit Hash**: `17a8f21`
+- **Timestamp (IST)**: `2026-12-30 15:04:40 IST`
+- **Commit Message**: `feat(guide): add data integrity section on hashes and reliable originals`
+
+### Progression Summary
+Added a Data Integrity section to the Preservation Guide explaining hash values and file integrity.
+Included a clear explanation of why original digital evidence must remain reliable and verifiable.
+Added a hash comparison example showing a matching copy versus an altered file.
+Logged prompt #14 and verified the change with passing build and oxlint.
+
+### Keylogger Report
+Latest keylog (2026-12-30__15-00-00.log) shows the user requesting a data integrity section on hash values, file integrity, and why original digital evidence must remain reliable.
+The log records "commit_it" and a "yes" confirmation in VS Code for the suggested commit.
+These recorded inputs match the integrity section and supporting files committed here.
+No unrelated files or secrets were recorded in this session.
+
+---
+
 ## [e7be4ed] - 2026-12-30 14:56:57 IST
 
 - **Progression**: `7d24065` --> `ee326fe` --> `e7be4ed`
